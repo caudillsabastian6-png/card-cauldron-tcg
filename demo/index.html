@@ -11,7 +11,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/cinzeldecorative/v19/daaHSScvJGqLYhG8nNt8KPPswUAPniZoadlESTE.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/cinzeldecorative/v19/daaHSScvJGqLYhG8nNt8KPPswUAPniZQa9lESTE.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/alegreya/v41/4UaBrEBBsBhlBjvfkSLhx6g.woff2" />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
 <title>Real or Replica — Public Demo (Upscale Build, staged)</title>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#0b0908" />
@@ -1669,13 +1669,46 @@ body.neon .bubble-btn.cc-featured-game:active{
 }
 .cc-newgame-badge{
   display:inline-block;
-  background:#140e20; color:#ffd76a;
-  border:1.5px solid #ffd76a; border-radius:999px;
-  padding:3px 12px;
-  font-size:12px; font-weight:900; letter-spacing:.14em;
-  box-shadow:0 0 14px rgba(255,215,106,.65), inset 0 0 8px rgba(255,215,106,.25);
-  text-shadow:0 0 6px rgba(255,215,106,.8);
+  background:var(--gold); color:var(--gold-ink);
+  border:none; border-radius:999px;
+  padding:3px 10px;
+  font-family:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;
+  font-size:11px; font-weight:900; letter-spacing:.08em;
+  box-shadow:none; text-shadow:none;
+  align-self:flex-start;
 }
+/* CC-FIX-27.18 (item 76): the Games hub and the game screens wear the same
+   theme as the rest of the app — flat plum cards, Nunito, gold action pill.
+   The old gold-oval bubble tiles, serif display names and hub bylines are
+   gone. The .bubble-btn.cc-featured-game rule above is now dead CSS (no
+   call site renders it any more); left in place, harmless. */
+#scr-games h2{
+  font-family:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;
+  font-weight:800; letter-spacing:0; text-shadow:none;
+}
+#scr-games .small, #scr-games .sub2, #scr-games p{
+  font-family:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+.cc-game-tile{
+  display:flex; flex-direction:column; align-items:stretch; gap:6px;
+  width:100%; cursor:pointer; text-align:left;
+  background:linear-gradient(180deg,#3a2350 0%,#2a1840 55%,#1d1029 100%);
+  border:1.5px solid rgba(179,136,255,.55); border-radius:18px;
+  padding:14px 16px; color:var(--text);
+  font-family:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;
+  box-shadow:0 6px 18px rgba(0,0,0,.5);
+}
+.cc-game-tile:active{transform:translateY(2px);}
+.cc-gt-head{display:flex; align-items:center; gap:10px;}
+.cc-gt-ico{font-size:26px; line-height:1; flex:none;}
+.cc-gt-title{font-size:18px; font-weight:800; color:#fff8e7; flex:1; min-width:0;}
+.cc-gt-play{
+  flex:none; background:var(--gold); color:var(--gold-ink);
+  font-size:12px; font-weight:900; letter-spacing:.06em;
+  border-radius:999px; padding:5px 12px;
+}
+.cc-gt-blurb{font-size:14px; font-weight:400; line-height:1.4; color:var(--dim);}
+.cc-gt-best{font-size:12.5px; font-weight:700; color:rgba(255,215,106,.85);}
 
 </style>
 <style>
@@ -1750,7 +1783,7 @@ window.opGateLogin = function(){
 <div class="phone" id="phone">
 <div class="op-bg" aria-hidden="true"></div>
 <div class="op-toprow" id="opTopRow"><button type="button" id="opBurgerBtn" aria-label="Open menu" onclick="opToggleMenu()"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="display:block;margin:auto"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button><button type="button" class="bubble-btn b-gold" onclick="opToggleMenu()"><span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:inline-block;vertical-align:-3px"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg> MENU</span></button><button type="button" class="bubble-btn b-white" onclick="opToggleMusic()"><span id="opMusicLabel" class="op-music-label">🎵 MUSIC</span></button></div>
-<div class="op-menupanel" id="opMenuPanel" hidden><button type="button" class="bubble-btn b-white" id="opMenuMusicRow" onclick="opToggleMusic()"><span class="op-music-label">🎵 MUSIC</span></button><button type="button" class="bubble-btn b-white" data-nav="home"><span>Home</span></button><button type="button" class="bubble-btn b-white" data-nav="picker"><span>Check</span></button><button type="button" class="bubble-btn b-white" data-nav="games"><span>Games</span></button><button type="button" class="bubble-btn b-white" data-nav="binders"><span>Binders</span></button><button type="button" class="bubble-btn b-white" data-nav="plan"><span>⬆️ Upgrade</span></button><button type="button" class="bubble-btn b-white" data-nav="leaderboard"><span>🏆 Global Leaderboard</span></button><button type="button" class="bubble-btn b-white" data-nav="feedback"><span>💬 Feedback &amp; Ideas</span></button><button type="button" class="bubble-btn b-white" data-nav="chatroom"><span>💬 Feedback &amp; Chat Room</span></button><button type="button" class="bubble-btn b-white" data-nav="rewards"><span>🎁 Rewards</span></button><button type="button" class="bubble-btn b-white" data-nav="invite"><span>🤝 Invite &amp; Earn</span></button><button type="button" class="bubble-btn b-white" data-nav="tells"><span>Tells</span></button><button type="button" class="bubble-btn b-white" data-nav="condition"><span>Card Condition Grader</span></button><button type="button" class="bubble-btn b-white" data-nav="lightLearn"><span>Light Test — Learn</span></button><button type="button" class="bubble-btn b-white" data-nav="batch"><span>Pip's Batch Check</span></button><button type="button" class="bubble-btn b-white" data-nav="settings"><span>Profile / Settings</span></button><button type="button" class="bubble-btn b-white" data-nav="website"><span>🌐 Check out my website</span></button><p class="small dim" style="text-align:center;margin:8px 0 2px;">Build #27.17 · Dec 5, 2026</p></div>
+<div class="op-menupanel" id="opMenuPanel" hidden><button type="button" class="bubble-btn b-white" id="opMenuMusicRow" onclick="opToggleMusic()"><span class="op-music-label">🎵 MUSIC</span></button><button type="button" class="bubble-btn b-white" data-nav="home"><span>Home</span></button><button type="button" class="bubble-btn b-white" data-nav="picker"><span>Check</span></button><button type="button" class="bubble-btn b-white" data-nav="games"><span>Games</span></button><button type="button" class="bubble-btn b-white" data-nav="binders"><span>Binders</span></button><button type="button" class="bubble-btn b-white" data-nav="plan"><span>⬆️ Upgrade</span></button><button type="button" class="bubble-btn b-white" data-nav="leaderboard"><span>🏆 Global Leaderboard</span></button><button type="button" class="bubble-btn b-white" data-nav="feedback"><span>💬 Feedback &amp; Ideas</span></button><button type="button" class="bubble-btn b-white" data-nav="chatroom"><span>💬 Feedback &amp; Chat Room</span></button><button type="button" class="bubble-btn b-white" data-nav="rewards"><span>🎁 Rewards</span></button><button type="button" class="bubble-btn b-white" data-nav="invite"><span>🤝 Invite &amp; Earn</span></button><button type="button" class="bubble-btn b-white" data-nav="tells"><span>Tells</span></button><button type="button" class="bubble-btn b-white" data-nav="condition"><span>Card Condition Grader</span></button><button type="button" class="bubble-btn b-white" data-nav="lightLearn"><span>Light Test — Learn</span></button><button type="button" class="bubble-btn b-white" data-nav="batch"><span>Pip's Batch Check</span></button><button type="button" class="bubble-btn b-white" data-nav="settings"><span>Profile / Settings</span></button><button type="button" class="bubble-btn b-white" data-nav="website"><span>🌐 Check out my website</span></button><p class="small dim" style="text-align:center;margin:8px 0 2px;">Build #27.18 · Dec 6, 2026</p></div>
 <div class="op-toprow"><button type="button" class="op-profilebubble" data-nav="settings"><img id="opTopAvatar" alt="Your avatar"><span id="opTopName">Guest</span><span> · Profile / Settings</span></button><span class="op-coins" id="opTopCoins">🪙 0</span></div>
 
 
@@ -2615,7 +2648,7 @@ window.opGateLogin = function(){
       <summary style="font-weight:900;cursor:pointer;">🪙 How coins work</summary>
       <p class="small dim">Your coins live on this device only, for now. They are never real money. When real sign-in lands, your coins move to your account — until then, nobody else's device can see your coins, and we cannot see theirs either.</p>
       <h3 style="margin:0;">How you earn coins right now</h3>
-      <p class="small">🎮 Games pay coins — the first clear of a level pays most: Bubble Beat 50 · Cauldron Words 25 · Cauldron Match 30 · Cauldron Cannon 30 · Mystery Bubble 20 · Match Audit 20 · Pop Path 25 (a full run) · Rapid Fire 15 (a full run, +1 a stage past the first) · Cardboard Stack 10 (+2 a rung crossed). Replays pay a smaller amount, and each game pays up to 150 coins a day.<br>📅 Daily check-in — +10 coins<br>🃏 Scan a card (front + back) — +10 coins per scan, max 50 a day from scans</p>
+      <p class="small">🎮 Games pay coins — the first clear of a level pays most: Bubble Beat 50 · Cauldron Words 25 · Cauldron Match 30 · Cauldron Cannon 30 · Mystery Bubble 20 · Match Audit 20 · Pop Path 25 (a full run) · Rapid Fire 15 (a full run, +1 a stage past the first) · Cauldron Stack 10 (+2 a rung crossed). Replays pay a smaller amount, and each game pays up to 150 coins a day.<br>📅 Daily check-in — +10 coins<br>🃏 Scan a card (front + back) — +10 coins per scan, max 50 a day from scans</p>
       <h3 style="margin:0;">👤 Avatar bases &amp; looks</h3>
       <p class="small">Avatar bases are picked free in Profile / Settings, and avatar looks/accessories live in the shop below.</p>
     </details>
@@ -3861,20 +3894,19 @@ $("plainBtn").addEventListener("click", function(){
 "use strict";
 /* ================= games hub ================= */
 var GAMES = [
-  { id:"stack", scr:"gameStack", title:"Cauldron Stack", author:"by Potion 🌙", icon:"🧱", variant:"gold", featured:true, blurb:(window.CC_TOUCH ? "Tap" : "Click") + " to drop. Land FLUSH or the overhang breaks off." },
-  { id:"words",   scr:"gameWords",   title:"Cauldron Words", author:"by Potion 🌙", icon:"🔤", variant:"lime",  blurb:"Drag through letter bubbles; spell the hidden words." },
-  { id:"cmatch",  scr:"gameCMatch",  title:"Cauldron Match", author:"by Potion 🌙", icon:"🀄", variant:"pink",  blurb:"Tap free tiles in — three of a kind pops. Fill 7 slots, the brew spills." },
-  { id:"cannon",  scr:"gameCannon",  title:"Cauldron Cannon", author:"by Potion 🌙", icon:"💥", variant:"gold",  blurb:"Aim, release, topple the bottle towers before your orbs run out." },
-  { id:"rapid",   scr:"gameRapid",   title:"Real or Fake? Rapid Fire", author:"by Nickel 🪙", icon:"⚡", variant:"sky",   blurb:"Real or Fake? Beat the timer bubble." },
-  { id:"match",   scr:"gameMatch",   title:"Noor's Match Audit", author:"by Noor 🦉", icon:"🃏", variant:"pink",  blurb:"Flip two at a time; match every pair." },
-  { id:"beat",    scr:"gameBeat",    title:"Bubble Beat", author:"by Juno 🎵", icon:"🎵", variant:"lime",  blurb:"Tap each bubble as it crosses the gold ring." },
-  { id:"poppath", scr:"gamePopPath", title:"Pip's Pop Path", author:"by Pip 🦊", icon:"💨", variant:"pink",  blurb:"Trace the trail before it fades." },
-  { id:"mystery", scr:"gameMystery", title:"Milo's Mystery Bubble", author:"by Milo 🎲", icon:"🔮", variant:"lemon", blurb:"Track the star through the shuffle, then pick it." },
+  { id:"stack", scr:"gameStack", title:"Cauldron Stack", icon:"🧱", variant:"gold", featured:true, blurb:(window.CC_TOUCH ? "Tap" : "Click") + " to drop. Land FLUSH or the overhang breaks off." },
+  { id:"words",   scr:"gameWords",   title:"Cauldron Words", icon:"🔤", variant:"lime",  blurb:"Drag through letter bubbles; spell the hidden words." },
+  { id:"cmatch",  scr:"gameCMatch",  title:"Cauldron Match", icon:"🀄", variant:"pink",  blurb:"Tap free tiles in — three of a kind pops. Fill 7 slots, the brew spills." },
+  { id:"cannon",  scr:"gameCannon",  title:"Cauldron Cannon", icon:"💥", variant:"gold",  blurb:"Aim, release, topple the bottle towers before your orbs run out." },
+  { id:"rapid",   scr:"gameRapid",   title:"Real or Fake? Rapid Fire", icon:"⚡", variant:"sky",   blurb:"Real or Fake? Beat the timer bubble." },
+  { id:"match",   scr:"gameMatch",   title:"Noor's Match Audit", icon:"🃏", variant:"pink",  blurb:"Flip two at a time; match every pair." },
+  { id:"beat",    scr:"gameBeat",    title:"Bubble Beat", icon:"🎵", variant:"lime",  blurb:"Tap each bubble as it crosses the gold ring." },
+  { id:"poppath", scr:"gamePopPath", title:"Pip's Pop Path", icon:"💨", variant:"pink",  blurb:"Trace the trail before it fades." },
+  { id:"mystery", scr:"gameMystery", title:"Milo's Mystery Bubble", icon:"🔮", variant:"lemon", blurb:"Track the star through the shuffle, then pick it." },
 ];
 function gameBtnHTML(g){
-  var feat = g.featured ? ' cc-featured-game' : '';
-  var badge = g.featured ? '<span class="cc-newgame-badge">✦ NEW GAME ✦</span>' : '';
-  return '<button type="button" class="bubble-btn '+VARCLASS[g.variant]+feat+'" data-game="'+g.scr+'" aria-label="Play '+g.title+', '+g.author+'">'+badge+'<span>'+g.icon+' '+g.title+'</span><span class="sub">'+g.author+' · '+g.blurb+'</span><span class="sub" style="opacity:.8;">'+bestLine(g.id)+'</span></button>';
+  var badge = g.featured ? '<span class="cc-newgame-badge">✦ NEW</span>' : '';
+  return '<button type="button" class="cc-game-tile" data-game="'+g.scr+'" aria-label="Play '+g.title+'">'+badge+'<span class="cc-gt-head"><span class="cc-gt-ico" aria-hidden="true">'+g.icon+'</span><span class="cc-gt-title">'+g.title+'</span><span class="cc-gt-play">\u25B6 Play</span></span><span class="cc-gt-blurb">'+g.blurb+'</span><span class="cc-gt-best">'+bestLine(g.id)+'</span></button>';
 }
 function renderGamesHub(){
   var h1="", h2="";
@@ -3935,8 +3967,8 @@ renderGamesHub();
 /* ================= shared game scaffolding ================= */
 function gameShell(scr, title, byline, bodyHTML){
   return '<section class="screen" id="scr-'+scr+'">'
-    + '<h2 style="font-size:25px;">'+title+'</h2>'
-    + '<p class="small dim" style="margin-top:4px;font-weight:800;">'+byline+'</p>'
+    + '<h2 style="font-size:22px;font-family:\'Nunito\',\'Avenir Next\',\'Segoe UI\',system-ui,sans-serif;font-weight:800;letter-spacing:0;text-shadow:none;">'+title+'</h2>'
+    + '<p class="small dim" style="margin-top:4px;font-weight:700;font-family:\'Nunito\',\'Avenir Next\',\'Segoe UI\',system-ui,sans-serif;">'+byline+'</p>'
     + '<div id="'+scr+'-body">'+bodyHTML+'</div>'
     + '<div style="margin-top:auto;padding-top:22px;"><button type="button" class="bubble-btn b-white" data-nav="games"><span>Back to Mini Games</span></button></div>'
     + '</section>';
@@ -3965,7 +3997,7 @@ function opPostScore(game, score, nm, onDone, onFail){
     .catch(function(e){ if(onFail) onFail(e); });
 }
 
-var LB_GAMES=[{id:"stack",label:"Cauldron Stack"},{id:"words",label:"Cauldron Words"},{id:"cmatch",label:"Cauldron Match"},{id:"cannon",label:"Cauldron Cannon"},{id:"rapid",label:"Rapid Fire"},{id:"match",label:"Match Audit"},{id:"beat",label:"Bubble Beat"},{id:"poppath",label:"Pop Path"},{id:"mystery",label:"Mystery Bubble"}];
+var LB_GAMES=[{id:"stack",label:"Cauldron Stack"},{id:"words",label:"Cauldron Words"},{id:"cmatch",label:"Cauldron Match"},{id:"cannon",label:"Cauldron Cannon"},{id:"rapid",label:"Rapid Fire"},{id:"match",label:"Noor's Match Audit"},{id:"beat",label:"Bubble Beat"},{id:"poppath",label:"Pip's Pop Path"},{id:"mystery",label:"Milo's Mystery Bubble"}];
 function loadTotalBoard(){
   var st=document.getElementById("lbTotalStatus"), box=document.getElementById("lbTotalTop");
   if(!st || !box) return; st.textContent = "Loading total scores…"; box.innerHTML = "";
