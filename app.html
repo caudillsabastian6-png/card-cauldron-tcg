@@ -3,2184 +3,300 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-<title>Real or Replica — Pokémon Card Checker | Card Cauldron TCG</title>
-<meta name="description" content="Real or Replica is Card Cauldron TCG's Pokémon card checker. Study genuine-vs-fake pairs from our own checking files, learn the tells, and spot a counterfeit before it costs you." />
-<link rel="canonical" href="https://cardcauldrontcg.com/app.html" />
+<meta name="color-scheme" content="dark" />
+<title>Real or Replica — Fake Card Checker App | Is My Card Real or Fake?</title>
+<meta name="description" content="Wondering how to tell if a Pokémon card is fake? Real or Replica is a fake card checker app: scan the front and back of your card and get a plain-words verdict — Likely Genuine, Likely Counterfeit, or Inconclusive — with every tell we checked shown to you." />
+<link rel="canonical" href="https://cardcauldrontcg.com/app" />
+<link rel="icon" type="image/png" sizes="512x512" href="data:image/jpeg;base64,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" />
+<link rel="apple-touch-icon" href="data:image/jpeg;base64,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" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://cardcauldrontcg.com/app.html" />
-<meta property="og:title" content="Real or Replica — Pokémon Card Checker | Card Cauldron TCG" />
-<meta property="og:description" content="Real or Replica is Card Cauldron TCG's Pokémon card checker. Study genuine-vs-fake pairs from our own checking files, learn the tells, and spot a counterfeit before it costs you." />
-<meta property="og:image" content="https://cardcauldrontcg.com/assets/og-card.jpg" />
-<meta property="og:image:width" content="1080" />
-<meta property="og:image:height" content="1080" />
-<meta property="og:image:alt" content="Card Cauldron TCG — an M Charizard EX card under the shop name, gold on black" />
+<meta property="og:url" content="https://cardcauldrontcg.com/app" />
+<meta property="og:title" content="Real or Replica — Fake Card Checker App" />
+<meta property="og:description" content="Is that card real or fake? Scan the front and back and get an honest verdict in plain words — Likely Genuine, Likely Counterfeit, or Inconclusive. Fighting fakes, backing collectors, giving back to kids." />
+<meta property="og:image" content="https://cardcauldrontcg.com/assets/real-or-replica-icon-512.png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:image:alt" content="Real or Replica app icon — a gold cauldron with rising bubbles on deep plum" />
 <meta property="og:site_name" content="Card Cauldron TCG" />
 <meta property="og:locale" content="en_US" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Real or Replica — Pokémon Card Checker | Card Cauldron TCG" />
-<meta name="twitter:description" content="Real or Replica is Card Cauldron TCG's Pokémon card checker. Study genuine-vs-fake pairs from our own checking files, learn the tells, and spot a counterfeit before it costs you." />
-<meta name="twitter:image" content="https://cardcauldrontcg.com/assets/og-card.jpg" />
-<meta name="twitter:image:alt" content="Card Cauldron TCG — an M Charizard EX card under the shop name, gold on black" />
-<link rel="stylesheet" href="lab-tokens.css">
-<noscript>
-<style>.pop,.zoom{opacity:1 !important; transform:none !important; filter:none !important}</style></noscript>
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Real or Replica — Fake Card Checker App" />
+<meta name="twitter:description" content="Scan a card front and back, get a plain-words verdict: Likely Genuine, Likely Counterfeit, or Inconclusive. Never a guaranteed authentication — honest words, always." />
+<meta name="twitter:image" content="https://cardcauldrontcg.com/assets/real-or-replica-icon-512.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Real or Replica: Card Checker",
+  "operatingSystem": "Android",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "Fake card checker app for trading card collectors. Scan the front and back of a card and get a plain-words verdict — Likely Genuine, Likely Counterfeit, or Inconclusive — with the tells checked shown to you.",
+  "url": "https://cardcauldrontcg.com/app",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.cardcauldrontcg.realorreplica",
+  "author": { "@type": "Organization", "name": "Card Cauldron TCG" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How can I tell if a Pokémon card is fake?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Counterfeits usually give themselves away in the printing: fonts that don't match, a flat or wrong holo pattern, colors that run too dark or too pale, a card back that's the wrong shade, and set symbols or card numbers that don't line up with the real printing. Real or Replica walks those tells from front and back photos and gives a plain-words verdict — Likely Genuine, Likely Counterfeit, or Inconclusive — showing you what it saw." } },
+    { "@type": "Question", "name": "Is there an app that checks if a card is real or fake?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — Real or Replica is a fake card checker app for Android. Photograph the front and back of your card, and it examines the printing tells counterfeits get wrong, then answers in plain words: Likely Genuine, Likely Counterfeit, or Inconclusive." } },
+    { "@type": "Question", "name": "Can an app guarantee a card is authentic?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. No app can authenticate a card with total certainty from photos alone, and anyone who promises that is overselling. Real or Replica gives honest photo-based opinions — Likely Genuine, Likely Counterfeit, or Inconclusive — and shows the tells behind the verdict. For high-value cards, a professional grading company examining the card in hand is still the final word." } },
+    { "@type": "Question", "name": "What does Inconclusive mean?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It means the photos couldn't settle it — blur, glare, or the card cut off. The app tells you which photo would settle it instead of guessing. Inconclusive is an honest answer, not a failed check." } },
+    { "@type": "Question", "name": "What happens to my card photos?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Your scans are used for the check you run. Scans are only added to a shared reference pool if you agree first, and only if they are verified genuine or verified fake. Say no, and every feature still works the same; your cards save to your own binders either way. You can change your mind anytime in Settings." } },
+    { "@type": "Question", "name": "Does the app tell me what my card is worth?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Cards you scan into your binder show market prices, so your collection is priced, not just pictured. Prices are labeled with their source and date, because markets move." } }
+  ]
+}
+</script>
 <style>
   :root{
-    --bg:#0a0714; --bg2:#120c26; --panel:#181130; --panel2:#1f1840;
-    --ink:#f6f1e3; --muted:#c3badd; --faint:#8f84b3;
-    --gold:#f0b23e; --gold2:#ffd97a; --gold-deep:#b97e1e;
-    --violet:#8a63ff; --ember:#ff7a3c; --teal:#39d0c4;
-    --line:rgba(240,178,62,.28); --cardline:rgba(195,186,221,.16);
-    --shadow:0 24px 60px rgba(0,0,0,.55);
-    --hero-ov:linear-gradient(180deg,rgba(10,7,20,.42) 0%,rgba(10,7,20,.55) 55%,var(--bg) 100%);
-    color-scheme:dark;
+    --plum-950:#1c0f2e; --plum-900:#241239; --plum-800:#2f1850; --plum-700:#3d2166;
+    --ink:#f6f0ff; --ink-soft:#cfc2e8; --ink-dim:#a794c9;
+    --gold:#f2c14e; --gold-deep:#d9a62e; --gold-ink:#2a1a05;
+    --mint:#7fe8c9; --line:rgba(207,194,232,.18);
+    --radius:20px;
   }
-  @media (prefers-color-scheme: light){
-    :root{
-      --bg:#f4ecdc; --bg2:#efe3cb; --panel:#fffaf0; --panel2:#fdf3dd;
-      --ink:#241a3f; --muted:#5c5178; --faint:#8a7fa8;
-      --gold:#c07f14; --gold2:#9a6408; --gold-deep:#8a5c0a;
-      --violet:#6a3df0; --ember:#b23c0e; --teal:#0e7f76;
-      --line:rgba(154,100,8,.4); --cardline:rgba(36,26,63,.14);
-      --shadow:0 24px 50px rgba(90,60,10,.22);
-      --hero-ov:linear-gradient(180deg,rgba(20,12,40,.38) 0%,rgba(20,12,40,.45) 55%,var(--bg) 100%);
-      color-scheme:light;
-    }
-  }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-    overflow-x:hidden; line-height:1.55;
+    font-family:"Nunito",system-ui,sans-serif; background:var(--plum-950); color:var(--ink);
+    line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased;
   }
-  img{max-width:100%; display:block}
-  a{color:inherit}
-  h1,h2,h3,.disp{font-family:"Cinzel",serif; letter-spacing:.01em}
-  ::selection{background:var(--gold); color:#1a1206}
+  /* Rising bubbles — background motion only, never over content */
+  .bubbles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bubbles span{
+    position:absolute;bottom:-60px;border-radius:50%;
+    background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),rgba(127,232,201,.28) 55%,rgba(127,232,201,.05));
+    animation:rise linear infinite;opacity:0;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0);opacity:0}
+    8%{opacity:.55}
+    92%{opacity:.35}
+    100%{transform:translateY(-112vh) translateX(24px);opacity:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bubbles{display:none} html{scroll-behavior:auto}
+  }
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
+  header.site{padding:24px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand img{width:44px;height:44px;border-radius:12px}
+  .brand b{font-size:19px;font-weight:900;letter-spacing:.2px}
+  .brand small{display:block;color:var(--ink-dim);font-weight:700;font-size:12.5px}
 
-  /* ---------- atmosphere layers ---------- */
-  #embers{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.85}
-  .glowfield{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
-  .glowfield i{position:absolute; border-radius:50%; filter:blur(70px); opacity:.5}
-  .glowfield i:nth-child(1){width:55vw;height:55vw;left:-18vw;top:-10vw;background:radial-gradient(circle,#5b2ea6,transparent 65%)}
-  .glowfield i:nth-child(2){width:44vw;height:44vw;right:-14vw;top:32vh;background:radial-gradient(circle,#8a4b12,transparent 65%)}
-  .glowfield i:nth-child(3){width:50vw;height:50vw;left:22vw;bottom:-24vw;background:radial-gradient(circle,#173f66,transparent 65%)}
-  @media (prefers-color-scheme: light){ .glowfield i{opacity:.28} }
-  main{position:relative; z-index:1}
-  #flash{position:fixed; inset:0; background:#eaf2ff; opacity:0; pointer-events:none; z-index:60}
+  .hero{padding:48px 0 64px;display:grid;gap:40px;align-items:center}
+  @media(min-width:860px){.hero{grid-template-columns:1.15fr .85fr;padding:72px 0 88px}}
+  h1{font-size:clamp(38px,7vw,62px);line-height:1.08;font-weight:900;letter-spacing:-.5px}
+  .lede{margin-top:20px;font-size:clamp(17px,2.4vw,20px);color:var(--ink-soft);max-width:34em}
+  .tagline{margin-top:16px;color:var(--mint);font-weight:800;font-size:16px}
+  .cta-row{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .play-btn{
+    display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:var(--gold-ink);
+    text-decoration:none;border-radius:16px;padding:14px 24px;min-height:56px;
+    box-shadow:0 10px 28px rgba(242,193,78,.28);transition:transform .15s ease,background .15s ease;
+  }
+  .play-btn:hover{background:#f7cd6b;transform:translateY(-1px)}
+  .play-btn:active{transform:translateY(0) scale(.99)}
+  .play-btn:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+  .play-btn svg{flex:none}
+  .play-btn small{display:block;font-size:12px;font-weight:700;line-height:1.25}
+  .play-btn b{display:block;font-size:20px;font-weight:900;line-height:1.2}
+  .cta-note{color:var(--ink-dim);font-size:14.5px;font-weight:700;max-width:22em}
 
-  /* ---------- nav ---------- */
-  nav{
-    position:sticky; top:0; left:0; right:0; z-index:50;
-    display:flex; align-items:center; gap:1rem; padding:.6rem clamp(.8rem,3vw,2rem);
-    background:color-mix(in srgb, var(--bg) 78%, transparent);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--cardline);
+  .verdict-card{
+    background:var(--plum-900);border:1px solid var(--line);border-radius:28px;padding:32px;
   }
-  nav .brand{font-family:"Cinzel",serif; font-weight:900; font-size:1.02rem; color:var(--gold); text-decoration:none; white-space:nowrap}
-  nav .links{display:flex; gap:1.1rem; margin-left:auto; font-weight:700; font-size:.86rem}
-  nav .links a{text-decoration:none; color:var(--muted)}
-  nav .links a:hover{color:var(--gold)}
-  nav .store-btn{
-    margin-left:.4rem; background:var(--gold); color:#1c1204; text-decoration:none;
-    font-weight:800; font-size:.84rem; padding:.5rem .95rem; border-radius:999px; white-space:nowrap;
-  }
-  .mnav{display:none}
-  @media (max-width:760px){
-    nav{flex-wrap:wrap; row-gap:.35rem}
-    nav .links{display:none}
-    nav .brand{font-size:.92rem}
-    nav .store-btn{margin-left:auto}
-    .mnav{
-      display:flex; gap:1rem; flex-wrap:wrap; flex-basis:100%;
-      font-weight:700; font-size:.82rem; padding-bottom:.15rem;
-    }
-    .mnav a{text-decoration:none; color:var(--muted)}
-    .mnav a:active{color:var(--gold)}
-  }
+  .verdict-card h2{font-size:15px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-dim)}
+  .verdicts{margin-top:20px;display:grid;gap:12px}
+  .verdict{border-radius:16px;padding:16px 20px;background:var(--plum-800)}
+  .verdict b{font-size:19px;font-weight:900;display:block}
+  .verdict p{color:var(--ink-soft);font-size:15px;margin-top:2px}
+  .verdict.genuine{border:2px solid var(--gold)}
+  .verdict.genuine b{color:var(--gold)}
+  .verdict.fake b{color:#ff9d9d}
+  .verdict.inc b{color:var(--mint)}
+  .verdict-card .foot{margin-top:20px;color:var(--ink-dim);font-size:14px}
 
-  /* ---------- hero ---------- */
-  .hero{
-    position:relative; min-height:100svh; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; text-align:center;
-    padding:6.5rem 1.2rem 4.5rem; overflow:hidden; isolation:isolate;
+  section{padding:56px 0}
+  section h2{font-size:clamp(28px,4.5vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.3px}
+  section .sub{margin-top:14px;color:var(--ink-soft);font-size:17.5px;max-width:42em}
+  .steps{margin-top:40px;display:grid;gap:20px}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--plum-900);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .step .n{
+    width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    background:var(--plum-700);color:var(--mint);font-weight:900;font-size:19px;
   }
-  .hero-bg{position:absolute; inset:0; z-index:-3}
-  .hero-bg img{width:100%; height:118%; object-fit:cover; object-position:center 30%}
-  .hero-shade{position:absolute; inset:0; z-index:-2; background:var(--hero-ov)}
-  .hero-bolt{position:absolute; z-index:-1; top:2%; left:6%; width:min(180px,32vw); opacity:0; filter:drop-shadow(0 0 14px #bcd6ff)}
-  .hero-bolt.b2{left:auto; right:4%; top:8%; width:min(130px,24vw); transform:scaleX(-1)}
-  .hero-bolt.zap{animation:zap .5s steps(2) 2}
-  @keyframes zap{0%,100%{opacity:0}15%,55%{opacity:.45}30%{opacity:.08}}
-  .hero .kicker{
-    font-weight:800; letter-spacing:.32em; text-transform:uppercase; font-size:.72rem;
-    color:var(--gold2); margin:0 0 .8rem;
-  }
-  .hero h1{
-    margin:0; font-weight:900; line-height:.98; color:#ffe9b0;
-    font-size:clamp(2.9rem,10.5vw,7.2rem);
-    text-shadow:0 4px 0 rgba(120,70,0,.35), 0 18px 50px rgba(0,0,0,.65), 0 0 60px rgba(240,178,62,.35);
-  }
-  .hero h1 .tcg{display:block; font-size:.42em; letter-spacing:.55em; color:var(--gold); margin-top:.35em}
-  .hero .tag{
-    margin:1.3rem auto 0; max-width:34rem; font-size:clamp(1.02rem,2.6vw,1.3rem);
-    color:#fdf8ec; font-weight:600; text-shadow:0 2px 14px rgba(0,0,0,.8);
-  }
-  .hero .tag b{color:var(--gold2)}
-  .hero-ctas{display:flex; gap:.8rem; flex-wrap:wrap; justify-content:center; margin-top:2rem}
-  .btn{
-    display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; font-weight:800;
-    padding:.85rem 1.5rem; border-radius:999px; font-size:1rem; border:1px solid transparent;
-    transition:transform .18s ease, box-shadow .18s ease;
-  }
-  .btn:active{transform:scale(.97)}
-  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#221503; box-shadow:0 10px 30px rgba(240,178,62,.35)}
-  .btn-gold:hover{transform:translateY(-2px)}
-  .btn-ghost{background:rgba(10,7,20,.45); color:#fdf8ec; border-color:rgba(255,233,176,.5); backdrop-filter:blur(4px)}
-  .btn-ghost:hover{border-color:var(--gold2); transform:translateY(-2px)}
-  .hero-stats{
-    display:flex; gap:.6rem; flex-wrap:wrap; justify-content:center; margin-top:2.4rem;
-  }
-  .hero-stats span{
-    font-size:.8rem; font-weight:800; letter-spacing:.06em; color:#ffeec4;
-    border:1px solid rgba(255,233,176,.4); background:rgba(10,7,20,.45);
-    padding:.42rem .8rem; border-radius:999px; backdrop-filter:blur(4px);
-  }
-  .flycard{
-    position:absolute; z-index:-1; width:clamp(84px,13vw,150px); border-radius:8px;
-    box-shadow:0 18px 40px rgba(0,0,0,.6); will-change:transform;
-  }
-  .fly1{left:4%; top:20%; animation:flyA 11s ease-in-out infinite}
-  .fly2{right:5%; top:16%; animation:flyB 13s ease-in-out infinite}
-  .fly3{right:12%; bottom:10%; width:clamp(66px,9vw,110px); animation:flyA 15s ease-in-out infinite reverse}
-  @keyframes flyA{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(3.2vw,-4.5vh) rotate(6deg)}}
-  @keyframes flyB{0%,100%{transform:translate(0,0) rotate(7deg)}50%{transform:translate(-3.6vw,3.8vh) rotate(-6deg)}}
-  .scroll-cue{
-    margin-top:3rem; color:var(--gold2); font-size:.72rem; font-weight:800; letter-spacing:.3em;
-    text-transform:uppercase; animation:bob 2.2s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(8px);opacity:1}}
-  @media (max-width:640px){
-    .hero{padding-top:8.6rem}
-    .fly1{top:auto; bottom:23%; left:1%; width:62px}
-    .fly2{display:none}
-    .fly3{top:auto; bottom:6%; right:1%; width:54px}
-    .cue-tail{display:none}
-    .scroll-cue{letter-spacing:.22em}
-  }
+  .step h3{margin-top:18px;font-size:20px;font-weight:900}
+  .step p{margin-top:8px;color:var(--ink-soft);font-size:15.5px}
 
-  /* ---------- ticker ---------- */
-  .ticker{
-    overflow:hidden; border-block:1px solid var(--line); background:var(--bg2);
-    padding:.55rem 0; position:relative; z-index:1;
+  .split{display:grid;gap:40px;align-items:start}
+  @media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+  .feature-list{margin-top:28px;display:grid;gap:20px;list-style:none}
+  .feature-list li{padding-left:28px;position:relative;color:var(--ink-soft);font-size:16.5px}
+  .feature-list li::before{
+    content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;
+    background:radial-gradient(circle at 35% 32%,#fff,var(--mint) 60%,rgba(127,232,201,.2));
   }
-  .ticker-track{display:flex; gap:0; width:max-content; animation:tick 30s linear infinite}
-  .ticker span{
-    font-family:"Cinzel",serif; font-weight:700; font-size:.86rem; letter-spacing:.14em;
-    color:var(--gold); padding:0 1.6rem; white-space:nowrap;
-  }
-  .ticker span::after{content:"✦"; margin-left:3.2rem; color:var(--ember)}
-  @keyframes tick{to{transform:translateX(-50%)}}
+  .feature-list b{color:var(--ink)}
+  .panel{background:var(--plum-900);border:1px solid var(--line);border-radius:28px;padding:32px}
+  .panel h3{font-size:21px;font-weight:900}
+  .panel p{margin-top:12px;color:var(--ink-soft);font-size:16px}
+  .panel .gold{color:var(--gold);font-weight:900}
 
-  /* ---------- sections ---------- */
-  section{padding:clamp(3.5rem,9vw,6.5rem) clamp(1rem,4vw,2.5rem); max-width:1200px; margin:0 auto; position:relative}
-  .sec-head{max-width:46rem}
-  .sec-head .num{
-    font-family:"Cinzel",serif; color:var(--ember); font-weight:700; letter-spacing:.25em; font-size:.8rem;
-  }
-  .sec-head h2{
-    margin:.35rem 0 .6rem; font-size:clamp(2rem,6vw,3.4rem); font-weight:900; line-height:1.05;
-  }
-  .sec-head h2 em{font-style:normal; color:var(--gold)}
-  .sec-head p{color:var(--muted); font-size:1.05rem; margin:0}
-  .sec-head p b{color:var(--ink)}
+  .faq{margin-top:40px;display:grid;gap:16px;max-width:780px}
+  details{background:var(--plum-900);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+  summary{font-weight:900;font-size:17.5px;cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;color:var(--gold);font-size:24px;font-weight:900;padding-left:16px}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:12px;color:var(--ink-soft);font-size:16px}
 
-  /* reveals */
-  .pop{opacity:0; transform:translateY(34px) scale(.96)}
-  .zoom{opacity:0; transform:perspective(900px) rotateX(12deg) translateY(44px) scale(.72); filter:blur(4px)}
-  .pop.in,.zoom.in{opacity:1; transform:none; filter:none; transition:opacity .55s ease, transform .65s cubic-bezier(.2,.9,.25,1.12), filter .45s ease}
-  .zoom.in{transition:opacity .5s ease, transform .7s cubic-bezier(.16,1.15,.3,1), filter .4s ease}
-  .d1{transition-delay:.04s}.d2{transition-delay:.08s}.d3{transition-delay:.12s}.d4{transition-delay:.16s}.d5{transition-delay:.2s}.d6{transition-delay:.24s}
-
-  /* ---------- categories ---------- */
-  .cat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1rem; margin-top:2.4rem}
-  .cat{
-    position:relative; display:block; text-decoration:none; overflow:hidden;
-    background:linear-gradient(150deg,var(--panel2),var(--panel)); border:1px solid var(--cardline);
-    border-radius:18px; padding:1.4rem 1.3rem 1.2rem; min-height:158px;
-    transition:transform .25s ease, border-color .25s ease;
-  }
-  .cat:hover{transform:translateY(-5px); border-color:var(--gold)}
-  .cat .glyph{font-size:1.9rem; line-height:1}
-  .cat h3{margin:.7rem 0 .3rem; font-size:1.22rem; font-weight:700}
-  .cat p{margin:0; color:var(--muted); font-size:.92rem}
-  .cat .go{
-    display:inline-block; margin-top:.9rem; font-weight:800; font-size:.82rem; letter-spacing:.08em;
-    color:var(--gold); text-transform:uppercase;
-  }
-  .cat::after{
-    content:""; position:absolute; inset:auto -30% -55% auto; width:70%; aspect-ratio:1; border-radius:50%;
-    background:radial-gradient(circle,rgba(240,178,62,.22),transparent 70%); pointer-events:none;
-  }
-
-  /* ---------- catalog ---------- */
-  .chips{display:flex; gap:.5rem; flex-wrap:wrap; margin:2rem 0 1.4rem}
-  .chip{
-    font:inherit; font-weight:800; font-size:.85rem; cursor:pointer;
-    padding:.5rem 1rem; border-radius:999px; border:1px solid var(--cardline);
-    background:var(--panel); color:var(--muted);
-  }
-  .chip[aria-pressed="true"]{background:var(--gold); border-color:var(--gold); color:#221503}
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:1.1rem}
-  .tile{
-    background:var(--panel); border:1px solid var(--cardline); border-radius:16px; overflow:hidden;
-    display:flex; flex-direction:column; transform-style:preserve-3d; will-change:transform;
-  }
-  .tile.hide{display:none}
-  .tile .ph{aspect-ratio:498/692; overflow:hidden; background:var(--bg2)}
-  .tile .ph img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease}
-  .tile:hover .ph img{transform:scale(1.06) rotate(-1deg)}
-  .tile .body{padding:.95rem 1rem 1.05rem; display:flex; flex-direction:column; gap:.3rem; flex:1}
-  .tile h3{margin:0; font-size:1.06rem; font-weight:700; line-height:1.25}
-  .tile .set{color:var(--faint); font-size:.82rem; font-weight:700; letter-spacing:.04em}
-  .tags{display:flex; gap:.35rem; flex-wrap:wrap; margin:.25rem 0 .5rem}
-  .tagchip{
-    font-size:.68rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
-    padding:.22rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--gold);
-  }
-  .tagchip.hot{border-color:var(--ember); color:var(--ember)}
-  .buy{
-    margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:.5rem;
-    text-decoration:none; font-weight:800; font-size:.92rem; color:#221503;
-    background:linear-gradient(180deg,var(--gold2),var(--gold)); border-radius:10px; padding:.62rem .85rem;
-  }
-  .buy small{font-weight:700; opacity:.75; font-size:.72rem}
-  .buy:hover{filter:brightness(1.07)}
-  .fineprint{color:var(--faint); font-size:.85rem; margin-top:1.2rem}
-  .store-cta{margin-top:2.2rem; text-align:center}
-
-  /* ---------- hits ---------- */
-  .hits-wrap{
-    max-width:none; padding-left:0; padding-right:0;
-    background:
-      radial-gradient(60% 90% at 50% 0%, rgba(255,122,60,.14), transparent 60%),
-      linear-gradient(180deg, transparent, var(--bg2) 18%, var(--bg2) 82%, transparent);
-  }
-  .hits-inner{max-width:1200px; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem)}
-  .hit-stage{
-    display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:2rem; align-items:center; margin-top:2.4rem;
-  }
-  @media (max-width:760px){ .hit-stage{grid-template-columns:1fr} }
-  .hit-hero{position:relative; perspective:1000px}
-  .hit-hero img{
-    width:min(340px,80vw); margin:0 auto; border-radius:12px; box-shadow:var(--shadow);
-    transform:rotate(-4deg); animation:hover-float 5s ease-in-out infinite;
-  }
-  @keyframes hover-float{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-14px)}}
-  .hit-hero .burst{
-    position:absolute; inset:8% -4% auto; text-align:center; font-family:"Cinzel",serif; font-weight:900;
-    color:var(--ember); letter-spacing:.2em; font-size:.8rem; text-transform:uppercase;
-  }
-  .slab-list{display:flex; flex-direction:column; gap:.7rem}
-  .slab{
-    display:flex; align-items:center; gap:1rem; text-decoration:none;
-    background:var(--panel); border:1px solid var(--cardline); border-radius:14px; padding:.85rem 1.05rem;
-    transition:transform .2s ease, border-color .2s ease;
-  }
-  .slab:hover{transform:translateX(6px); border-color:var(--gold)}
-  .slab .grade{
-    font-family:"Cinzel",serif; font-weight:900; font-size:.95rem; text-align:center; line-height:1.1;
-    background:linear-gradient(160deg,var(--panel2),var(--bg2)); border:1px solid var(--line);
-    border-radius:10px; padding:.5rem .6rem; min-width:74px; color:var(--gold);
-  }
-  .slab .grade small{display:block; font-family:"Manrope",sans-serif; font-size:.62rem; letter-spacing:.12em; color:var(--faint); font-weight:800}
-  .slab h3{margin:0; font-size:1.02rem; font-weight:700; line-height:1.3}
-  .slab p{margin:.1rem 0 0; color:var(--faint); font-size:.82rem}
-  .slab .price{margin-left:auto; font-family:"Cinzel",serif; font-weight:900; font-size:1.25rem; color:var(--gold); white-space:nowrap}
-
-  /* ---------- buyer reviews ---------- */
-  .reviews-score{
-    margin:.9rem 0 0; font-family:"Cinzel",serif; font-weight:900;
-    font-size:clamp(1.15rem,3vw,1.5rem); color:var(--gold); letter-spacing:.02em;
-  }
-  .reviews-grid{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-    gap:1rem; margin-top:2rem;
-  }
-  .review{
-    margin:0; background:var(--panel); border:1px solid var(--cardline);
-    border-radius:16px; padding:1.35rem 1.4rem 1.2rem;
-    display:flex; flex-direction:column; gap:.9rem;
-  }
-  .review blockquote{margin:0}
-  .review blockquote p{margin:0; font-size:1rem; line-height:1.6; color:var(--ink)}
-  .review blockquote p::before{content:"“"; color:var(--gold); font-weight:800; margin-right:.1em}
-  .review blockquote p::after{content:"”"; color:var(--gold); font-weight:800; margin-left:.1em}
-  .review figcaption{
-    margin-top:auto; color:var(--faint); font-size:.85rem; font-weight:700;
-    display:flex; flex-wrap:wrap; gap:.4rem .6rem; align-items:baseline;
-  }
-  .review figcaption .qcard{
-    color:var(--gold); font-weight:800; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase;
-  }
-  .reviews-more{margin-top:1.8rem; text-align:center}
-  .reviews-more a{
-    font-weight:800; font-size:1rem; color:var(--gold); text-decoration:none;
-    border:1px solid var(--line); border-radius:999px; padding:.7rem 1.4rem; display:inline-block;
-  }
-  .reviews-more a:hover{border-color:var(--gold2); color:var(--gold2)}
-
-  /* ---------- yellow border shelves ---------- */
-  .shelf{
-    margin-top:1.6rem; background:linear-gradient(180deg,var(--panel),var(--bg2));
-    border:1px solid var(--cardline); border-radius:18px; padding:1.3rem 1.3rem 1.1rem; position:relative;
-  }
-  .shelf::after{
-    content:""; position:absolute; left:1.3rem; right:1.3rem; bottom:.55rem; height:8px; border-radius:6px;
-    background:linear-gradient(180deg,#8a5a1d,#5e3c10); opacity:.85;
-  }
-  @media (prefers-color-scheme: light){ .shelf::after{background:linear-gradient(180deg,#a97a35,#7d5518)} }
-  .shelf h3{margin:0 0 .2rem; font-size:1.35rem; color:var(--gold); display:flex; align-items:baseline; gap:.7rem; flex-wrap:wrap}
-  .shelf h3 .era{font-family:"Manrope",sans-serif; font-size:.72rem; font-weight:800; letter-spacing:.14em; color:var(--faint); text-transform:uppercase}
-  .shelf .cards{display:flex; flex-wrap:wrap; gap:.55rem; margin:.8rem 0 1rem}
-  .shelf .cards a{
-    text-decoration:none; font-weight:700; font-size:.9rem; background:var(--bg2);
-    border:1px solid var(--cardline); border-radius:999px; padding:.45rem .85rem;
-    display:inline-flex; gap:.45rem; align-items:center; transition:border-color .2s, transform .2s;
-  }
-  .shelf .cards a:hover{border-color:var(--gold); transform:translateY(-2px)}
-  .shelf .cards a i{font-style:normal; color:var(--ember); font-size:.8rem}
-  .shelf .cards a .mini{width:22px; height:31px; object-fit:cover; border-radius:3px}
-
-  /* ---------- bundle / promos / about ---------- */
-  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2.2rem}
-  @media (max-width:760px){ .two-col{grid-template-columns:1fr} }
-  .cardbox{
-    background:var(--panel); border:1px solid var(--cardline); border-radius:18px; padding:1.7rem 1.6rem;
-  }
-  .cardbox h3{margin:.2rem 0 .6rem; font-size:1.5rem}
-  .cardbox p{color:var(--muted); margin:.4rem 0}
-  .cardbox ul{margin:.7rem 0 0; padding:0; list-style:none; display:grid; gap:.5rem}
-  .cardbox li{display:flex; gap:.6rem; align-items:flex-start; font-weight:600}
-  .cardbox li::before{content:"✦"; color:var(--gold); flex:none}
-  .price-big{font-family:"Cinzel",serif; font-size:2.4rem; font-weight:900; color:var(--gold); line-height:1}
-  .steps{display:grid; gap:.8rem; margin-top:1rem}
-  .steps div{display:flex; gap:.9rem; align-items:flex-start}
-  .steps b{
-    font-family:"Cinzel",serif; background:var(--gold); color:#221503; border-radius:50%;
-    width:30px; height:30px; display:grid; place-items:center; flex:none; font-size:.95rem;
-  }
-  .steps p{margin:.2rem 0 0}
-  .about-grid{display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:2rem; margin-top:2rem; align-items:start}
-  @media (max-width:760px){ .about-grid{grid-template-columns:1fr} }
-  .about-grid p{color:var(--muted); font-size:1.03rem}
-  .about-grid p b{color:var(--ink)}
-  .facts{display:grid; gap:.6rem}
-  .facts div{
-    display:flex; justify-content:space-between; gap:1rem; border-bottom:1px dashed var(--cardline);
-    padding:.55rem 0; font-size:.95rem;
-  }
-  .facts dt{color:var(--faint); font-weight:700}
-  .facts dd{margin:0; font-weight:800; text-align:right}
-
-  /* ---------- contact / footer ---------- */
-  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1rem; margin-top:2.2rem}
-  .linkcard{
-    display:block; text-decoration:none; background:var(--panel); border:1px solid var(--cardline);
-    border-radius:16px; padding:1.3rem; transition:transform .2s, border-color .2s;
-  }
-  .linkcard:hover{transform:translateY(-4px); border-color:var(--gold)}
-  .linkcard h3{margin:.4rem 0 .25rem; font-size:1.2rem}
-  .linkcard p{margin:0; color:var(--muted); font-size:.92rem}
-  .linkcard .glyph{font-size:1.7rem}
-  .qrbox{
-    margin-top:1.2rem; display:flex; gap:1.2rem; align-items:center; flex-wrap:wrap;
-    background:var(--panel); border:1px solid var(--cardline); border-radius:16px; padding:1.2rem 1.4rem;
-  }
-  .qrbox img{width:110px; height:110px; border-radius:10px; background:#fff; padding:6px}
-  .qrbox p{margin:.2rem 0; color:var(--muted)}
-  button.btn{font:inherit; cursor:pointer}
-  .cauldron-panel{
-    margin-top:1rem; max-width:36rem; text-align:left;
-    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:1.15rem 1.25rem;
-  }
-  .cauldron-panel label{font-weight:800; font-size:.95rem; display:block; margin-bottom:.55rem}
-  .cauldron-row{display:flex; gap:.6rem; flex-wrap:wrap}
-  .cauldron-row input{
-    flex:1 1 230px; font:inherit; padding:.72rem 1rem; border-radius:999px;
-    border:1px solid var(--cardline); background:var(--bg2); color:var(--ink);
-  }
-  .cauldron-row input:focus{outline:2px solid var(--gold); outline-offset:1px}
-  .cauldron-alt{color:var(--muted); font-size:.9rem; margin:.85rem 0 0}
-  .cauldron-alt strong{color:var(--ink)}
-  .copybtn{
-    font:inherit; font-weight:800; font-size:.82rem; cursor:pointer;
-    background:none; border:1px solid var(--line); color:var(--gold);
-    border-radius:999px; padding:.32rem .75rem; margin-left:.35rem;
-  }
-  .copybtn:active{transform:scale(.96)}
-  .copied{color:var(--teal); font-weight:800; font-size:.85rem; margin-left:.4rem}
-  footer{
-    border-top:1px solid var(--cardline); padding:2.2rem 1.2rem 2.6rem; text-align:center; position:relative; z-index:1;
-  }
-  footer .disp{color:var(--gold); font-weight:900; font-size:1.1rem}
-  footer p{color:var(--faint); font-size:.85rem; margin:.4rem 0 0}
-  footer .loop-line{color:var(--muted); font-size:.95rem; margin-top:.9rem}
-  footer .loop-tag{color:var(--gold); font-weight:900; letter-spacing:.09em}
-  .social-row{display:flex; flex-wrap:wrap; gap:.55rem 1.15rem; justify-content:center; margin-top:1rem}
-  .social-row a{color:var(--gold); font-weight:800; font-size:.9rem; text-decoration:none}
-  .social-row a:hover{text-decoration:underline}
-
-  /* ---------- verification stamp / price promise ---------- */
-  p.stamp{
-    color:var(--faint); font-size:.84rem; line-height:1.5; max-width:46rem;
-    margin:1rem 0 0;
-  }
-  .promise{
-    margin-top:1.1rem; background:linear-gradient(150deg,var(--panel2),var(--panel));
-    border:1px solid var(--line); border-radius:14px; padding:1rem 1.2rem;
-  }
-  .promise p{margin:0; font-size:.95rem; color:var(--muted)}
-  .promise p strong{color:var(--gold); font-family:"Cinzel",serif; letter-spacing:.02em}
-  .promise p b{color:var(--ink)}
-
-  /* ---------- rip a sample pack ---------- */
-  .packbox{
-    margin-top:1.6rem; background:var(--panel); border:1px solid var(--cardline);
-    border-radius:18px; padding:1.4rem 1.4rem 1.5rem;
-  }
-  .pack-top{display:flex; gap:1.3rem; align-items:center; flex-wrap:wrap}
-  .pack-art{
-    width:150px; height:150px; object-fit:cover; border-radius:14px; flex:none;
-    border:1px solid var(--line); box-shadow:var(--shadow);
-  }
-  .pack-info{flex:1 1 260px; min-width:min(260px,100%)}
-  .pack-info h3{margin:0 0 .35rem; font-size:1.45rem}
-  .pack-label{margin:0; font-weight:800; color:var(--ink); font-size:.98rem}
-  .pack-sub{margin:.3rem 0 1rem; color:var(--muted); font-size:.94rem}
-  .pack-hand{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
-    gap:.8rem; margin-top:1.3rem;
-  }
-  .pack-hand:empty{margin-top:0}
-  .dealt{
-    text-decoration:none; background:var(--bg2); border:1px solid var(--cardline);
-    border-radius:12px; overflow:hidden; display:flex; flex-direction:column;
-    animation:dealIn .45s ease both; transition:border-color .2s ease, transform .2s ease;
-  }
-  .dealt:hover{border-color:var(--gold); transform:translateY(-3px)}
-  .dealt img{width:100%; aspect-ratio:498/692; object-fit:cover}
-  .dealt span{padding:.5rem .6rem .6rem; font-weight:700; font-size:.8rem; line-height:1.3}
-  @keyframes dealIn{from{opacity:0; transform:perspective(600px) rotateY(75deg) translateY(14px)}to{opacity:1; transform:none}}
-
-  /* ---------- want-list strip ---------- */
-  .wantstrip{
-    margin-top:2.4rem; background:linear-gradient(150deg,var(--panel2),var(--panel));
-    border:1px solid var(--line); border-radius:18px; padding:1.6rem 1.5rem;
-  }
-  .wantstrip h3{margin:0 0 .45rem; font-size:1.5rem}
-  .wantstrip p{margin:0; color:var(--muted); max-width:44rem}
-  .want-row{display:flex; gap:1.1rem; align-items:center; flex-wrap:wrap; margin-top:1.15rem}
-  .want-alt{font-size:.92rem}
-  .want-alt strong{color:var(--ink)}
-
-  /* ---------- talk to a human rail ---------- */
-  .human-rail{
-    margin-top:1.8rem; background:var(--panel); border:1px solid var(--cardline);
-    border-radius:18px; padding:1.5rem 1.5rem 1.2rem; max-width:56rem;
-  }
-  .human-rail h3{margin:0 0 .35rem; font-size:1.4rem}
-  .human-sub{margin:0 0 1.2rem; color:var(--muted)}
-  .door{margin-bottom:1.05rem}
-  .door .btn{max-width:100%; white-space:normal; text-align:left; line-height:1.35}
-  .door p{margin:.45rem 0 0; color:var(--muted); font-size:.92rem; max-width:38rem}
-  .human-help{margin:.4rem 0 0; font-size:.95rem; color:var(--muted)}
-  .human-help a{color:var(--gold); font-weight:800}
-  .human-rail .fineprint{margin-top:1rem}
-
-  /* ---------- cauldron sound toggle ---------- */
-  #soundToggle{
-    position:fixed; right:1rem; bottom:calc(78px + .9rem + env(safe-area-inset-bottom, 0px));
-    z-index:56; min-height:48px; display:inline-flex; align-items:center; gap:.5rem;
-    font:inherit; font-weight:800; font-size:.9rem; cursor:pointer;
-    padding:.7rem 1.1rem; border-radius:999px;
-    background:var(--panel2); color:var(--ink); border:1px solid var(--line);
-    box-shadow:0 12px 30px rgba(0,0,0,.45);
-  }
-  #soundToggle .snd-state{color:var(--gold); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase}
-  #soundToggle[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#221503; border-color:var(--gold)}
-  #soundToggle[aria-pressed="true"] .snd-state{color:#221503}
-  #soundToggle.ready{border-color:var(--gold); box-shadow:0 0 0 2px rgba(240,178,62,.35), 0 12px 30px rgba(0,0,0,.45)}
-  #soundToggle:active{transform:scale(.97)}
-  footer{padding-bottom:5.2rem}
-  footer a{color:var(--gold); font-weight:700}
-
-  /* ---------- crew extras: corrections, calendar, guidebook, slabs, fakes, labels, sounds ---------- */
-  .byline{color:var(--faint); font-size:.85rem; font-weight:700; margin:.9rem 0 0}
-  .log-list,.cal-list{display:grid; gap:.8rem; margin-top:2.2rem}
-  .log-item,.cal-item{
-    display:flex; gap:1.1rem; align-items:flex-start;
-    background:var(--panel); border:1px solid var(--cardline); border-radius:16px; padding:1.15rem 1.25rem;
-  }
-  .log-date,.cal-date{
-    flex:none; font-family:"Cinzel",serif; font-weight:900; color:var(--gold); line-height:1.15; font-size:.94rem;
-    background:linear-gradient(160deg,var(--panel2),var(--bg2)); border:1px solid var(--line);
-    border-radius:10px; padding:.55rem .6rem; text-align:center; min-width:88px;
-  }
-  .log-date small,.cal-date small{
-    display:block; font-family:"Manrope",sans-serif; font-size:.64rem; letter-spacing:.14em;
-    color:var(--faint); font-weight:800; text-transform:uppercase; margin-top:.15rem;
-  }
-  .log-item h3,.cal-item h3{margin:.1rem 0 .25rem; font-size:1.08rem; line-height:1.3}
-  .log-item p,.cal-item p{margin:0; color:var(--muted); font-size:.96rem}
-  .log-item p b,.cal-item p b{color:var(--ink)}
-  .cal-status{
-    flex:none; margin-left:auto; font-size:.7rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
-    color:var(--teal); border:1px solid var(--teal); padding:.38rem .7rem; border-radius:999px; text-align:center;
-  }
-  @media (max-width:640px){
-    .log-item,.cal-item{flex-wrap:wrap}
-    .cal-status{margin-left:0}
-  }
-  .guide-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2.2rem}
-  @media (max-width:760px){ .guide-grid{grid-template-columns:1fr} }
-  .timeline{display:grid; gap:1.2rem; margin-top:2.2rem}
-  .grader{background:var(--panel); border:1px solid var(--cardline); border-radius:18px; padding:1.5rem 1.5rem 1.1rem}
-  .grader h3{margin:0 0 .4rem; font-size:1.45rem; color:var(--gold)}
-  .era{display:flex; gap:1rem; padding:.75rem 0; border-top:1px dashed var(--cardline)}
-  .era .when{flex:none; width:126px; font-weight:800; font-size:.82rem; color:var(--ember); letter-spacing:.03em; padding-top:.15rem}
-  .era p{margin:0; color:var(--muted); font-size:.95rem}
-  .era p b{color:var(--ink)}
-  @media (max-width:560px){ .era{flex-direction:column; gap:.15rem} .era .when{width:auto} }
-  .fakepair{display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-top:1.6rem}
-  @media (max-width:640px){ .fakepair{gap:.65rem} }
-  .fakefig{margin:0; background:var(--panel); border:1px solid var(--cardline); border-radius:16px; overflow:hidden; display:flex; flex-direction:column}
-  .fakefig .phwrap{position:relative; background:var(--bg2)}
-  .fakefig .phwrap{display:flex; justify-content:center}
-  .fakefig img{width:auto; max-width:100%; height:300px; aspect-ratio:498/689; object-fit:contain; background:#0b0908}
-  .fakefig.is-real img{object-fit:contain}
-  @media (max-width:640px){ .fakefig img{height:230px} }
-  .flag{
-    position:absolute; left:.55rem; top:.55rem; max-width:calc(100% - 1.1rem);
-    font-size:.66rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; line-height:1.3;
-    padding:.34rem .6rem; border-radius:999px; color:#fff; box-shadow:0 6px 18px rgba(0,0,0,.45);
-  }
-  .flag-fake{background:#b3261e}
-  .flag-real{background:#0e7f76}
-  .fakefig figcaption{padding:1rem 1.1rem 1.15rem}
-  .fakefig h3{margin:0 0 .3rem; font-size:1.05rem; line-height:1.3}
-  .fakefig p{margin:0; color:var(--muted); font-size:.92rem}
-  .fakefig p b{color:var(--ink)}
-  .soundcard{
-    margin-top:2.2rem; background:linear-gradient(150deg,var(--panel2),var(--panel));
-    border:1px solid var(--line); border-radius:18px; padding:1.6rem 1.5rem;
-  }
-  .soundcard h3{margin:0 0 .3rem; font-size:1.5rem}
-  .soundcard .meta{color:var(--faint); font-weight:700; font-size:.85rem; letter-spacing:.05em; margin:0 0 .8rem}
-  .soundcard p{color:var(--muted); margin:.5rem 0}
-  .soundcard p b{color:var(--ink)}
-  .soundcard audio{width:100%; margin:.6rem 0 1rem}
-  .labels-actions{display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin-top:1.6rem}
-  .labels-actions p{margin:0; color:var(--muted); font-size:.94rem; max-width:34rem}
-  .labels-sheet{display:grid; gap:.55rem; margin-top:1.6rem; max-width:56rem}
-  .spine{
-    display:flex; align-items:center; gap:1rem; background:var(--panel);
-    border:1.5px dashed var(--faint); border-radius:10px; padding:.7rem 1rem;
-  }
-  .spine .spine-set{font-family:"Cinzel",serif; font-weight:900; font-size:clamp(1.05rem,3.4vw,1.4rem); flex:1; line-height:1.15}
-  .spine .spine-side{display:flex; flex-direction:column; align-items:center; gap:.25rem; flex:none}
-  .spine .spine-side img{width:52px; height:52px; background:#fff; padding:3px; border-radius:5px}
-  .spine .spine-store{font-size:.58rem; font-weight:800; letter-spacing:.16em; color:var(--muted); text-transform:uppercase; text-align:center}
-
-  /* ---------- bundle 2: drop countdowns, bundle configurator, want-list board ---------- */
-  .drop-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2.2rem}
-  @media (max-width:760px){ .drop-grid{grid-template-columns:1fr} }
-  .drop-card{
-    background:linear-gradient(150deg,var(--panel2),var(--panel));
-    border:1px solid var(--line); border-radius:18px; padding:1.6rem 1.5rem;
-  }
-  .drop-tag{
-    display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
-    color:var(--ember); border:1px solid var(--ember); border-radius:999px; padding:.32rem .7rem;
-  }
-  .drop-card h3{margin:.8rem 0 .35rem; font-size:1.45rem; line-height:1.25}
-  .drop-card p{margin:0; color:var(--muted); font-size:.96rem}
-  .cd-row{display:flex; gap:.55rem; margin:1.2rem 0 .9rem; flex-wrap:wrap}
-  .cd-cell{
-    flex:1 1 64px; text-align:center; background:var(--bg2); border:1px solid var(--cardline);
-    border-radius:12px; padding:.65rem .3rem .55rem;
-  }
-  .cd-cell span{
-    display:block; font-family:"Cinzel",serif; font-weight:900; font-size:1.7rem; line-height:1; color:var(--gold);
-    font-variant-numeric:tabular-nums;
-  }
-  .cd-cell small{
-    display:block; margin-top:.35rem; font-size:.64rem; font-weight:800; letter-spacing:.16em;
-    text-transform:uppercase; color:var(--faint);
-  }
-  .cd-live{
-    flex:1; text-align:center; font-family:"Cinzel",serif; font-weight:900; letter-spacing:.18em;
-    color:var(--teal); border:1px solid var(--teal); border-radius:12px; padding:.9rem .5rem; font-size:1.15rem;
-  }
-  .cd-note{font-size:.88rem !important}
-  .drop-alert{
-    margin-top:1.2rem; background:var(--panel); border:1px solid var(--cardline);
-    border-radius:18px; padding:1.5rem;
-  }
-  .drop-alert h3{margin:0 0 .4rem; font-size:1.35rem}
-  .drop-alert p{margin:0; color:var(--muted); max-width:44rem}
-  .cfg-layout{display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:1.2rem; margin-top:2.2rem; align-items:start}
-  @media (max-width:760px){ .cfg-layout{grid-template-columns:1fr} }
-  .cfg-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:.7rem}
-  .cfg-item{
-    font:inherit; text-align:left; cursor:pointer; position:relative;
-    background:var(--panel); border:1px solid var(--cardline); border-radius:14px; padding:1rem .95rem .9rem;
-    color:var(--ink); transition:border-color .2s ease, transform .2s ease;
-  }
-  .cfg-item:hover{transform:translateY(-3px)}
-  .cfg-item .glyph{font-size:1.5rem; line-height:1; display:block}
-  .cfg-item h3{margin:.55rem 0 .2rem; font-size:.98rem; line-height:1.3}
-  .cfg-item p{margin:0; color:var(--muted); font-size:.82rem; line-height:1.45}
-  .cfg-state{
-    display:inline-block; margin-top:.6rem; font-size:.68rem; font-weight:800; letter-spacing:.08em;
-    text-transform:uppercase; color:var(--faint);
-  }
-  .cfg-item[aria-pressed="true"]{border-color:var(--gold); background:linear-gradient(150deg,var(--panel2),var(--panel))}
-  .cfg-item[aria-pressed="true"] .cfg-state{color:var(--gold)}
-  .cfg-summary{
-    background:linear-gradient(150deg,var(--panel2),var(--panel)); border:1px solid var(--line);
-    border-radius:18px; padding:1.5rem 1.4rem;
-  }
-  .cfg-summary h3{margin:0 0 .8rem; font-size:1.3rem}
-  .cfg-stats{display:grid; gap:.55rem; margin-bottom:1rem}
-  .cfg-stats div{
-    display:flex; justify-content:space-between; gap:1rem; border-bottom:1px dashed var(--cardline);
-    padding:.45rem 0; font-size:.95rem;
-  }
-  .cfg-stats dt{color:var(--faint); font-weight:700}
-  .cfg-stats dd{margin:0; font-weight:800; text-align:right}
-  .cfg-msg{color:var(--muted); font-size:.94rem; margin:.4rem 0}
-  .cfg-holo{color:var(--gold); font-weight:700; font-size:.94rem; margin:.4rem 0}
-  .rate-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:2.2rem}
-  .rate-card{background:var(--panel); border:1px solid var(--cardline); border-radius:16px; padding:1.3rem 1.3rem 1.15rem}
-  .rate-card h3{margin:.55rem 0 .3rem; font-size:1.12rem; line-height:1.3}
-  .rate-card p{margin:0; color:var(--muted); font-size:.9rem}
-  .rate-big{font-family:"Cinzel",serif; font-size:2rem; font-weight:900; color:var(--gold); line-height:1}
-  .rate-big small{font-family:"Manrope",sans-serif; font-size:.78rem; font-weight:800; color:var(--faint); letter-spacing:.04em}
-  .hunt-chip{
-    display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
-    color:var(--teal); border:1px solid var(--teal); padding:.3rem .65rem; border-radius:999px;
-  }
-
-  /* ---------- print: binder labels sheet only ---------- */
-  @page{margin:.5in}
-  @media print{
-    nav, footer, #soundToggle, #embers, .glowfield, #flash, .ticker{display:none !important}
-    main > section:not(#binderlabels){display:none !important}
-    body{background:#fff !important}
-    section#binderlabels{padding:0; max-width:none}
-    #binderlabels .labels-actions, #binderlabels .byline{display:none !important}
-    #binderlabels .sec-head p{color:#333}
-    #binderlabels .sec-head h2{color:#111}
-    .labels-sheet{max-width:none; gap:.3in; margin-top:.3in}
-    .spine{background:#fff; border:1.5px solid #444; border-radius:4px; break-inside:avoid; page-break-inside:avoid}
-    .spine .spine-set{color:#111}
-    .spine .spine-store{color:#555}
-    .pop,.zoom{opacity:1 !important; transform:none !important; filter:none !important}
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
-    .pop,.zoom{opacity:1; transform:none; filter:none}
-    #embers{display:none}
-  }
-
-  /* ---------- v7: referral banner ---------- */
-  .ref-banner{position:relative; z-index:40; display:flex; flex-wrap:wrap; gap:.4rem .9rem; align-items:center; justify-content:center;
-    padding:.5rem 1rem; text-align:center; font-size:.92rem; color:#221503;
-    background:linear-gradient(90deg,var(--gold-deep),var(--gold) 30%,var(--gold2) 55%,var(--gold) 80%,var(--gold-deep));}
-  .ref-banner .ref-code{letter-spacing:.08em}
-  .ref-banner a{color:#221503; font-weight:800; text-decoration:underline; text-underline-offset:3px; white-space:nowrap}
-  /* ---------- v7: anthem extras (lyrics + shorts) ---------- */
-  .anthem-extras{margin-top:1.4rem}
-  .ae-title{font-size:1.25rem; margin:1.2rem 0 .5rem}
-  .ae-note{color:var(--muted); margin:.2rem 0 .8rem}
-  .lyrics{background:var(--panel); border:1px solid var(--cardline); border-radius:14px; padding:1.1rem 1.3rem; max-height:26rem; overflow:auto}
-  .lyrics h4{color:var(--gold); letter-spacing:.08em; font-size:.85rem; margin:1rem 0 .35rem; text-transform:uppercase}
-  .lyrics h4:first-child{margin-top:0}
-  .lyrics p{color:var(--muted); margin:0 0 .8rem; line-height:1.55}
-  .lyrics p b{color:var(--ink)}
-  .shorts-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem}
-  .shorts-row figure{margin:0; background:var(--panel); border:1px solid var(--cardline); border-radius:14px; padding:.7rem}
-  .shorts-row video{width:100%; border-radius:10px; background:#000; aspect-ratio:9/16}
-  .shorts-row figcaption{color:var(--faint); font-weight:700; font-size:.85rem; margin-top:.5rem; text-align:center}
-  /* ---------- v7: bag odds ---------- */
-  .odds-wrap{overflow-x:auto; background:var(--panel); border:1px solid var(--cardline); border-radius:14px}
-  table.odds{border-collapse:collapse; width:100%; min-width:560px}
-  table.odds th, table.odds td{padding:.55rem .8rem; text-align:left; border-bottom:1px solid var(--cardline); font-size:.95rem}
-  table.odds th{color:var(--gold); letter-spacing:.05em; text-transform:uppercase; font-size:.78rem}
-  table.odds td.val{font-weight:800; color:var(--ink); white-space:nowrap}
-  table.odds td.src{color:var(--faint); font-size:.85rem}
-  .odds-notes{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1rem; margin-top:1rem}
-  .odds-note{background:var(--panel); border:1px solid var(--cardline); border-radius:14px; padding:1rem 1.1rem}
-  .odds-note h3{margin:.1rem 0 .4rem; font-size:1.05rem}
-  .odds-note p{color:var(--muted); margin:.3rem 0}
-  .odds-note p b{color:var(--ink)}
-  /* ---------- v7: wick desk ---------- */
-  .wick-entry{background:var(--panel); border:1px solid var(--cardline); border-radius:14px; padding:1.2rem 1.4rem; margin-bottom:1rem}
-  .wick-entry .wdate{color:var(--gold); font-weight:800; letter-spacing:.06em; font-size:.8rem; text-transform:uppercase}
-  .wick-entry h3{margin:.3rem 0 .5rem; font-size:1.35rem}
-  .wick-entry p{color:var(--muted); margin:.45rem 0; line-height:1.6}
-  .wick-entry p b{color:var(--ink)}
-  /* ---------- v7: crew wall ---------- */
-  .crew-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:1rem}
-  .crew-card{background:var(--panel); border:1px solid var(--cardline); border-radius:14px; padding:1.1rem 1.15rem}
-  .crew-card .cem{font-size:2rem; line-height:1}
-  .crew-card h3{margin:.5rem 0 .1rem; font-size:1.12rem}
-  .crew-card .crole{color:var(--gold); font-weight:700; font-size:.82rem; letter-spacing:.05em; text-transform:uppercase}
-  .crew-card p{color:var(--muted); margin:.5rem 0 0; font-size:.94rem; line-height:1.5}
-  /* ---------- v7: holo or not ---------- */
-  .hon-rule{display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:1rem; margin-bottom:1.2rem}
-  .hon-card{background:var(--panel); border:1px solid var(--cardline); border-radius:14px; padding:1rem 1.1rem}
-  .hon-card h3{margin:.2rem 0 .4rem; font-size:1.05rem}
-  .hon-card p{color:var(--muted); margin:.3rem 0; font-size:.95rem; line-height:1.55}
-  .quiz-card{background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:1.2rem 1.3rem; margin-bottom:1rem}
-  .quiz-card .qnum{color:var(--gold); font-weight:800; letter-spacing:.06em; font-size:.8rem; text-transform:uppercase}
-  .quiz-card p.qdesc{font-size:1.05rem; line-height:1.6; color:var(--ink); margin:.5rem 0 .9rem}
-  .quiz-opts{display:flex; flex-wrap:wrap; gap:.55rem}
-  .quiz-opts button{cursor:pointer; border:1px solid var(--line); background:var(--panel); color:var(--ink);
-    border-radius:999px; padding:.55rem 1.05rem; font-weight:700; font-size:.95rem}
-  .quiz-opts button:hover{border-color:var(--gold)}
-  .quiz-opts button.right{background:var(--gold); color:#221503; border-color:var(--gold)}
-  .quiz-opts button.wrong{background:var(--ember); color:#fff; border-color:var(--ember)}
-  .quiz-fb{margin:.8rem 0 0; color:var(--muted); line-height:1.55; min-height:1.2em}
-  .quiz-fb b{color:var(--ink)}
-  #honScore{font-weight:800; color:var(--gold); letter-spacing:.03em}
-  /* ---------- v7: mystery wheel ---------- */
-  .wheel-wrap{display:grid; grid-template-columns:minmax(240px,340px) 1fr; gap:1.4rem; align-items:center}
-  @media (max-width:640px){ .wheel-wrap{grid-template-columns:1fr} }
-  .wheel-disc{position:relative; width:100%; max-width:320px; aspect-ratio:1; margin:0 auto; border-radius:50%;
-    border:6px solid var(--gold-deep); box-shadow:var(--shadow);
-    background:conic-gradient(from -22.5deg,
-      #f0b23e 0deg 45deg, #8a63ff 45deg 90deg, #39d0c4 90deg 135deg, #ff7a3c 135deg 180deg,
-      #f0b23e 180deg 225deg, #8a63ff 225deg 270deg, #39d0c4 270deg 315deg, #ff7a3c 315deg 360deg);
-    transition:transform 3.2s cubic-bezier(.12,.72,.08,1)}
-  .wheel-disc::after{content:"🔥"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:2.2rem;
-    text-shadow:0 2px 10px rgba(0,0,0,.6)}
-  .wheel-pin{width:0; height:0; margin:0 auto -6px; border-left:12px solid transparent; border-right:12px solid transparent; border-top:20px solid var(--gold)}
-  .wheel-legend{list-style:none; margin:0 0 1rem; padding:0; display:grid; gap:.35rem}
-  .wheel-legend li{color:var(--muted); font-size:.97rem}
-  .wheel-legend b{color:var(--ink)}
-  .wheel-dot{display:inline-block; width:.8em; height:.8em; border-radius:3px; margin-right:.5em}
-  #wheelResult{font-size:1.15rem; font-weight:800; color:var(--ink); min-height:1.5em; margin:.7rem 0}
-  /* ---------- v9: Charizard motion spotlight ---------- */
-  #watch{
-    background:
-      radial-gradient(55% 80% at 82% 10%, rgba(255,122,60,.13), transparent 60%),
-      radial-gradient(45% 70% at 8% 90%, rgba(240,178,62,.10), transparent 60%);
-  }
-  .motion-layout{
-    display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr);
-    gap:clamp(1.6rem,4vw,3rem); align-items:center;
-  }
-  @media (max-width:760px){ .motion-layout{grid-template-columns:1fr} }
-  .motion-ctas{display:flex; gap:.8rem; flex-wrap:wrap; margin-top:1.6rem}
-  .motion-card{
-    margin:0; width:100%; max-width:380px; justify-self:center;
-    background:var(--panel); border:1px solid var(--line); border-radius:22px;
-    padding:.7rem .7rem 1rem; box-shadow:var(--shadow);
-  }
-  .motion-video{
-    width:100%; height:auto; aspect-ratio:9/16; display:block; border-radius:15px;
-    background:#050505; object-fit:contain;
-  }
-  .motion-card figcaption{
-    color:var(--muted); font-size:.92rem; line-height:1.55;
-    text-align:center; padding:.85rem .45rem 0;
-  }
-  .motion-card figcaption b{color:var(--ink)}
-
-  /* ---------- v12 multi-page: current-page nav + subpage top spacing ---------- */
-  nav .links a[aria-current="page"], .mnav a[aria-current="page"]{color:var(--gold)}
-  body.subpage main > section:first-child{padding-top:clamp(7.5rem,13vw,9rem)}
-  /* web chrome: top menu + bottom dock */
-  .web-topbar{position:relative;z-index:50;display:flex;align-items:center;gap:.4rem;padding:.5rem .7rem;box-sizing:border-box;width:100%;background:var(--bg);border-bottom:1px solid var(--cardline);}
-  .web-menu-btn{font-size:1.2rem;line-height:1;flex-shrink:0;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#221503;border:1px solid var(--gold);border-radius:999px;padding:.45rem .8rem;font-weight:900;cursor:pointer;}
-  .web-topbar .brand{font-size:.85rem;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .web-topbar .store-btn{font-size:.75rem;padding:.4rem .7rem;margin-left:auto;flex-shrink:0;white-space:nowrap;}
-  .web-menu-panel{position:absolute;max-height:70vh;overflow-y:auto;top:100%;left:.8rem;background:var(--panel);border:1px solid var(--cardline);border-radius:14px;padding:.4rem;box-shadow:0 12px 30px rgba(0,0,0,.45);display:grid;min-width:220px;z-index:60;}
-  .web-menu-panel[hidden]{display:none;}
-  .web-menu-panel a{display:block;padding:.6rem .8rem;color:var(--ink);text-decoration:none;font-weight:800;border-radius:10px;}
-  .web-menu-panel a:hover{background:rgba(240,178,62,.18);}
-  .web-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:.7rem;z-index:55;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;gap:.25rem;padding:.4rem;background:rgba(18,12,38,.92);border:1px solid rgba(240,178,62,.45);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.5);width:96vw;max-width:96vw;box-sizing:border-box;}
-  .web-dock a{flex:1 1 0;min-width:0;text-align:center;text-decoration:none;font-weight:900;font-size:.72rem;color:var(--ink);background:linear-gradient(180deg,#2a2150,#1f1840);border:1px solid rgba(240,178,62,.5);border-radius:999px;padding:.55rem .1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .web-dock a:hover{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#221503;}
-  body{padding-bottom:76px;}
-
-  /* ---------- CC-DOCKFIX 2026-10-29: two-stack dock, full word labels (<=760px) ----------
-     Owner order Oct 29: keep the icons, show the whole word, two rows.
-     Desktop (>760px) keeps the single-row dock; its labels already fit. */
-  @media (max-width:760px){
-    .web-dock{flex-wrap:wrap;border-radius:26px;row-gap:.3rem}
-    .web-dock a{flex:1 1 22%;font-size:.8rem;padding:.55rem .05rem;overflow:visible;text-overflow:clip}
-    body{padding-bottom:128px}
-  }
-
-  /* ---------- website background picker: animated layer, default = current background ---------- */
-  #webBgLayer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s ease;overflow:hidden;}
-  body[data-webbg="flames"] #webBgLayer{opacity:.55;background:radial-gradient(circle at 30% 80%,rgba(255,122,60,.35) 0 12%,transparent 45%),radial-gradient(circle at 70% 20%,rgba(255,197,61,.25) 0 10%,transparent 40%),linear-gradient(160deg,transparent,#2b1d4e 70%,transparent);animation:webEmber 8s linear infinite;}
-  @keyframes webEmber{from{background-position:0 0,0 0,0 0}to{background-position:0 -120px,0 -180px,0 0}}
-  body[data-webbg="bubbles"] #webBgLayer{opacity:.5;background:radial-gradient(circle at 20% 80%,rgba(56,189,248,.4) 0 18px,transparent 24px),radial-gradient(circle at 70% 30%,rgba(255,217,61,.35) 0 14px,transparent 20px),radial-gradient(circle at 85% 85%,rgba(56,189,248,.3) 0 22px,transparent 28px);animation:webDrift 12s ease-in-out infinite alternate;}
-  @keyframes webDrift{from{background-position:0 0,0 0,0 0}to{background-position:30px -40px,-20px 30px,15px -25px}}
-  body[data-webbg="stars"] #webBgLayer{opacity:.6;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.8) 0 2px,transparent 4px),radial-gradient(circle at 70% 40%,rgba(255,217,61,.9) 0 2px,transparent 4px),radial-gradient(circle at 50% 80%,rgba(255,255,255,.6) 0 2px,transparent 4px);animation:webTwinkle 4s ease-in-out infinite alternate;}
-  @keyframes webTwinkle{from{opacity:.35}to{opacity:.65}}
-  body[data-webbg="ember"] #webBgLayer{opacity:.5;background:radial-gradient(circle at 30% 20%,rgba(255,122,60,.7) 0 2px,transparent 5px),radial-gradient(circle at 70% 60%,rgba(255,197,61,.8) 0 3px,transparent 6px);animation:webEmber 9s linear infinite;}
-  body[data-webbg="waves"] #webBgLayer{opacity:.45;background:repeating-linear-gradient(160deg,rgba(57,208,196,.25) 0 12px,transparent 12px 36px),linear-gradient(160deg,transparent,#1d2a3a 70%,transparent);animation:webDrift 10s ease-in-out infinite alternate;}
-  body[data-webbg="mist"] #webBgLayer{opacity:.5;background:radial-gradient(ellipse at 50% 90%,rgba(195,186,221,.35) 0 30%,transparent 60%),linear-gradient(160deg,transparent,#181130 70%,transparent);animation:webDrift 14s ease-in-out infinite alternate;}
-  body[data-webbg="custom"] #webBgLayer{opacity:.35;background-size:cover;background-position:center;}
-  .web-menu-label{display:block;padding:.7rem .8rem .2rem;color:var(--gold);font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;}
-  .web-bg-btn{display:block;width:100%;text-align:left;padding:.5rem .8rem;background:transparent;border:0;color:var(--ink);font-weight:800;cursor:pointer;border-radius:10px;}
-  .web-bg-btn:hover{background:rgba(240,178,62,.18);}
-  .web-bg-btn[aria-pressed="true"]{background:rgba(240,178,62,.28);color:var(--gold2);}
-</style>
-<style>
-/* ============================================================
-   NEON LINE SITE SKIN — Oct 29, 2026
-   Skin ONLY over the site's existing design system: the locked
-   Neon Line palette (Potion purple #b388ff, pink #ff7ac8, Ember
-   #ffb347, gold #ffd76a, cauldron green #57ffb0, plum-dark
-   #140e20→#0d0a14, cream #fff8e7) as glass fills + lit-line
-   borders + soft glows. No layout, content, link, media, form
-   or script changes — every rule below restyles surfaces the
-   base stylesheet already defines.
-   ============================================================ */
-:root{
-  --bg:#0d0a14; --bg2:#140e20;
-  --panel:rgba(24,17,48,.84); --panel2:rgba(31,24,64,.86);
-  --violet:#b388ff; --ember:#ffb347; --teal:#57ffb0;
-  --gold2:#ffd76a;
-  --line:rgba(255,215,106,.38); --cardline:rgba(179,136,255,.30);
-}
-::selection{background:#b388ff; color:#140e20}
-.web-topbar{
-  background:linear-gradient(180deg, rgba(27,16,48,.88), rgba(13,10,20,.94));
-  border-bottom:1.5px solid rgba(179,136,255,.55);
-  box-shadow:0 2px 14px rgba(179,136,255,.16), 0 2px 12px rgba(0,0,0,.5);
-}
-.brand{text-shadow:0 0 10px rgba(179,136,255,.45)}
-.store-btn{
-  background:linear-gradient(180deg,#ffd76a,#ffb347);
-  box-shadow:0 0 12px rgba(255,215,106,.45), 0 6px 16px rgba(0,0,0,.45);
-}
-.web-menu-panel{
-  background:rgba(20,14,32,.96); border:1.5px solid rgba(255,215,106,.55);
-  box-shadow:0 0 16px rgba(255,215,106,.22), 0 12px 30px rgba(0,0,0,.55);
-}
-.web-bg-btn[aria-pressed="true"]{
-  background:rgba(179,136,255,.16);
-  box-shadow:inset 0 0 0 1.5px rgba(179,136,255,.55), 0 0 8px rgba(179,136,255,.25);
-}
-.web-dock{
-  background:rgba(20,14,32,.92); border:1.5px solid rgba(179,136,255,.55);
-  box-shadow:0 0 14px rgba(179,136,255,.28), 0 10px 26px rgba(0,0,0,.6);
-}
-.btn{
-  background:linear-gradient(180deg, rgba(179,136,255,.16), rgba(20,14,32,.55));
-  border:1.5px solid rgba(179,136,255,.7); color:#fff8e7;
-  box-shadow:0 0 10px rgba(179,136,255,.4), inset 0 0 14px rgba(179,136,255,.09), 0 8px 20px rgba(0,0,0,.55);
-  text-shadow:0 0 8px rgba(179,136,255,.3), 0 2px 5px rgba(0,0,0,.9);
-}
-.btn-gold{
-  background:linear-gradient(105deg,#ffe9a8 0%,#ffd76a 38%,#ffb347 72%,#ffd76a 100%);
-  border-color:#ffd76a; color:#221503;
-  box-shadow:0 0 16px rgba(255,215,106,.55), inset 0 0 10px rgba(255,255,255,.25), 0 8px 20px rgba(0,0,0,.55);
-  text-shadow:none;
-}
-.btn-ghost{
-  background:rgba(20,14,32,.6); border-color:rgba(207,196,232,.55); color:#fff8e7;
-  box-shadow:0 0 9px rgba(179,136,255,.28), inset 0 0 14px rgba(207,196,232,.06), 0 8px 20px rgba(0,0,0,.55);
-}
-.soundcard,.qcard,.linkcard,.crew-card,.rate-card,.cardbox,.review,.tile,.cat,
-.cal-item,.cauldron-panel,.hon-card,.motion-card,.packbox,.slab,.fakefig,.grader,
-.qrbox,.cfg-item,.drop-alert,.odds-wrap,.wick-entry,.human-rail{
-  border-color:rgba(179,136,255,.45);
-  box-shadow:0 0 10px rgba(179,136,255,.18), inset 0 0 18px rgba(179,136,255,.05), 0 12px 26px rgba(0,0,0,.5);
-}
-.sec-head h2{text-shadow:0 0 14px rgba(179,136,255,.35), 0 2px 6px rgba(0,0,0,.8)}
-input,textarea,select{
-  background:rgba(13,10,20,.75); border:1.5px solid rgba(179,136,255,.5); color:#fff8e7;
-  box-shadow:inset 0 0 10px rgba(179,136,255,.06);
-}
-input:focus,textarea:focus,select:focus{
-  border-color:#ffd76a; outline:none;
-  box-shadow:0 0 0 3px rgba(255,215,106,.3), 0 0 12px rgba(255,215,106,.3);
-}
-#soundToggle{
-  border:1.5px solid rgba(255,215,106,.6);
-  box-shadow:0 0 14px rgba(255,215,106,.3), 0 12px 30px rgba(0,0,0,.5);
-}
-footer{
-  border-top:1.5px solid rgba(179,136,255,.5);
-  box-shadow:0 -6px 24px rgba(179,136,255,.14);
-}
-.ref-banner{box-shadow:0 0 16px rgba(255,215,106,.35), 0 8px 20px rgba(0,0,0,.5)}
-@media print{#ccScrollBg{display:none !important}}
-/* Homepage lyrics fold (used on index only) */
-.lyrics-fold > summary{
-  display:block; cursor:pointer; list-style:none;
-  text-shadow:0 0 10px rgba(179,136,255,.3);
-}
-.lyrics-fold > summary::-webkit-details-marker{display:none}
-.lyrics-fold .fold-hint{
-  font-size:.68em; color:#b388ff; letter-spacing:.08em; font-weight:700;
-  text-shadow:0 0 8px rgba(179,136,255,.4);
-}
-.lyrics-fold[open ] > summary{margin-bottom:.5rem}
-</style>
-<style id="cc-compress-2026-10-29">
-/* ===== CC-COMPRESS 2026-10-29: phone density pass — spacing tightened, nothing removed ===== */
-@media (max-width:640px){
-  section{padding-top:2rem;padding-bottom:2rem}
-  footer{padding-top:1.5rem;padding-bottom:1.7rem}
-  .sec-head h2{margin:.25rem 0 .45rem}
-  .mini-fold{margin-top:1rem}
-  .mini-fold>summary{cursor:pointer;list-style:none;font-family:"Cinzel",serif;font-weight:700;letter-spacing:.1em;font-size:.92rem;color:var(--gold);background:var(--panel);border:1px solid var(--cardline);border-radius:14px;padding:.95rem 1.1rem}
-  .mini-fold>summary::-webkit-details-marker{display:none}
-  details.cardbox-fold>summary{cursor:pointer;list-style:none}
-  details.cardbox-fold>summary::-webkit-details-marker{display:none}
-  .fold-hint{font-size:.72em;color:#b388ff;letter-spacing:.08em;font-weight:700;text-shadow:0 0 8px rgba(179,136,255,.4);white-space:nowrap}
-  .fold-hint-line{margin:.45rem 0 0}
-
-  .cardbox{padding:1.25rem 1.15rem}
-  .steps{gap:.55rem;margin-top:.7rem}
-  .guide-grid{gap:.9rem;margin-top:1.5rem}
-  .timeline{gap:.9rem;margin-top:1.5rem}
-  .grader{padding:1.1rem 1.1rem .85rem}
-  .era{padding:.45rem 0}
-  .fakepair{gap:.55rem;margin-top:1.1rem}
-  .fakefig figcaption{padding:.7rem .8rem .8rem}
-  .quiz-card{padding:.95rem 1rem;margin-bottom:.7rem}
-  .hon-card{padding:.8rem .9rem}
-}
-</style>
-<style id="cc-compress-2026-10-29-r2">
-/* ===== CC-COMPRESS 2026-10-29 R2: tuning — same pass, measured adjustments ===== */
-@media (max-width:640px){
-  .fakefig figcaption{line-height:1.48}
-}
-</style>
-<style id="cc-compress-2026-10-29-r3">
-/* ===== CC-COMPRESS: fold summary styling, all widths ===== */
-/* fold summaries keep the site's fold styling at every width (the folds themselves are not phone-only) */
-.mini-fold{margin-top:1rem}
-.mini-fold>summary{cursor:pointer;list-style:none;font-family:"Cinzel",serif;font-weight:700;letter-spacing:.1em;font-size:.92rem;color:var(--gold);background:var(--panel);border:1px solid var(--cardline);border-radius:14px;padding:.95rem 1.1rem}
-.mini-fold>summary::-webkit-details-marker{display:none}
-details.cardbox-fold>summary{cursor:pointer;list-style:none}
-details.cardbox-fold>summary::-webkit-details-marker{display:none}
-.fold-hint{font-size:.72em;color:#b388ff;letter-spacing:.08em;font-weight:700;text-shadow:0 0 8px rgba(179,136,255,.4);white-space:nowrap}
-.fold-hint-line{margin:.45rem 0 0}
-</style>
-<style id="cc-topfix-2026-10-29">
-/* CC-TOPFIX 2026-10-29: the footer social row is a <nav>, and the old
-   top-navigation's generic nav{} rule (position:fixed; top:0) was pinning
-   it to the top of the page, clipped under the topbar. Keep it home. */
-nav.social-row{position:static;inset:auto;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;box-shadow:none;padding:0;}
-</style>
-<style id="cc-docklift-2026-10-29">
-/* CC-DOCKLIFT 2026-10-29 (Option A — the same two-part fix as shop's
-   CC-SHOPFIX, live at commit ad6e70ea): at phone widths the shared two-row
-   .web-dock has NO safe-area lift (bottom:.7rem only), so its second row
-   renders partly inside the phone's gesture-bar zone. The lift alone is
-   not enough: the fixed Cauldron Sound pill's own rule already carries
-   env(safe-area-inset-bottom), so the pill would NOT rise with the dock —
-   the lifted dock's top edge (~110px + inset) would land ~18px inside the
-   pill's band (bottom edge 92.4px + inset), covering ~45% of row 1's
-   Sets/Bulk links (measured in DOCKLIFT-REPORT.md; that collision is why
-   the lift-only pass stopped). So, exactly as shop: lift the dock clear
-   of the gesture bar, keep the page-end clearance in step, and re-park
-   the pill at 140px + inset, ~30px clear of the lifted dock's top edge.
-   Phone widths only — desktop (>760px) untouched. */
-@media (max-width:760px){
-  .web-dock{bottom:calc(.7rem + env(safe-area-inset-bottom, 0px))}
-  body{padding-bottom:calc(136px + env(safe-area-inset-bottom, 0px))}
-  #soundToggle{bottom:calc(140px + env(safe-area-inset-bottom, 0px))}
-}
-</style>
-<style id="cc-pillshrink-2026-10-29">
-/* CC-PILLSHRINK 2026-10-29 (owner order Oct 29 ~8:27 PM): while the Cauldron
-   Sound is PLAYING, the wide gold pill used to float over page words (the
-   owner's /shop screenshot, Oct 29 8:26 PM — the ON pill sat on the Sample
-   Pack card text mid-scroll). In the pressed state the pill now collapses
-   to a compact 48px round button, speaker only, so it stops covering
-   content. Pure CSS, keyed off the aria-pressed attribute the toggle
-   script already sets — no JS change, no markup change, aria-label
-   untouched (the full name is collapsed visually, never removed). Parking
-   is NOT set here: the pill keeps the bottom offset the docklift/shopfix
-   geometry gave it (140px + safe-area inset at phone widths; the base
-   rule on desktop), where a 48px circle stays clear of the two-row dock
-   and of content buttons at rest (shop's Rip button included). The Off
-   and "ready" states render exactly as before. */
-#soundToggle{transition:width .25s ease,height .25s ease,padding .25s ease,gap .25s ease,border-radius .25s ease}
-#soundToggle[aria-pressed="true"]{
-  width:48px;height:48px;min-width:48px;padding:0;gap:0;border-radius:50%;
-  font-size:0;line-height:0;justify-content:center;overflow:hidden;
-}
-#soundToggle[aria-pressed="true"]::before{content:"\1F50A";font-size:1.3rem;line-height:1}
-#soundToggle[aria-pressed="true"] .snd-state{display:none}
-</style>
-
-<style id="cc-contrastfix-2026-11-02">
-/* ============================================================
-   CC-CONTRASTFIX 2026-11-02 — owner order Nov 2, 2026: "Fix
-   everything the inspection found" (human-eyes desktop pass,
-   Nov 1). Contrast repair ONLY — the locked Neon Line cauldron
-   look, layout, copy, links and media are untouched.
-
-   ROOT CAUSE (measured): the Neon skin forces the dark plum
-   background in BOTH color schemes, but the base stylesheet's
-   text variables still follow the visitor's OS scheme — so a
-   light-mode visitor got the light scheme's dark-purple ink
-   (#241a3f) and muted copy (#5c5178) on the forced near-black
-   background: headings, the wordmark, the dock labels and the
-   menu links all rendered dark-on-dark (~1.3:1). The designed
-   site is the dark one; this block pins the text palette to
-   the designed dark-scheme values in both schemes, so every
-   visitor gets the readable site the dark-scheme majority
-   already sees. Sizes never shrink; contrast only rises.
-   ============================================================ */
-:root{
-  --ink:#f6f1e3;            /* headings + body text: cream on plum, ~14:1 */
-  --muted:#c9bfe0;          /* secondary copy, brightened a step (~8.6:1) */
-  --faint:#a99cc9;          /* faintest labels, brightened (~5.4:1) */
-  --gold:#f0b23e;           /* the designed dark-scheme gold, both schemes */
-  --gold-deep:#e09a26;
-  --panel:rgba(24,17,48,.95);   /* M-3: cards near-opaque so the wireframe */
-  --panel2:rgba(31,24,64,.96);  /* world frames them instead of crossing them */
-  color-scheme:dark;
-}
-/* M-3 — Sets: the set symbols are black glyphs on transparency and were
-   invisible on the dark cards. They now sit on a cream chip, the way a
-   printed set symbol sits on a card — visible beside every set name. */
-.set-card .set-sym{
-  display:inline-flex; align-items:center; justify-content:center;
-  background:#f6f1e3; border-radius:10px; padding:.3rem .6rem;
-  min-height:2.2rem; height:auto; width:max-content; max-width:100%;
-}
-/* M-5 — closed folds must read as finished, closed sections, not empty
-   boxes: grid rows no longer stretch a closed fold to its tall sibling,
-   and a closed fold carries the gold edge of a shut cauldron lid. */
-.guide-grid{align-items:start}
-details.cardbox-fold>summary{cursor:pointer; list-style:none}
-details.cardbox-fold>summary::-webkit-details-marker{display:none}
-details.cardbox-fold:not([open]){
-  border-color:rgba(255,215,106,.55);
-  box-shadow:0 0 10px rgba(255,215,106,.14), inset 0 0 18px rgba(179,136,255,.05), 0 12px 26px rgba(0,0,0,.5);
-}
-details.sec-fold>summary{cursor:pointer; list-style:none}
-details.sec-fold>summary::-webkit-details-marker{display:none}
-/* M-6 — the menu drawer was a 220px phone drawer pasted on desktop.
-   Desktop gets a real drawer width; phones keep the compact panel. */
-.web-menu-panel{max-width:calc(100vw - 1.6rem)}
-@media (min-width:761px){
-  .web-menu-panel{min-width:330px; max-height:84vh}
-}
-/* M-4 — the spotlight video no longer floats lost in a wide section:
-   on desktop the pair composes inside a designed measure and the
-   card takes a fair share of it. Phone layout untouched. */
-@media (min-width:1024px){
-  .motion-layout{max-width:1120px; margin-inline:auto; grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
-  .motion-card{max-width:450px}
-}
-</style>
-
-<style id="cc-tvfit-2026-11-02">
-/* ============================================================
-   TV / SHORT-DESKTOP FIT - Nov 2, 2026 (owner: "shrink it just
-   a lil bit" after seeing the site on his 43" TV, ~1280x720).
-   Engages ONLY on short desktop viewports (height <= 840px,
-   width >= 761px): homepage hero + sub-page head spacing are
-   tightened a touch so the first screen composes above the
-   fixed dock. Tall desktops and all phones are untouched.
-   ============================================================ */
-@media (min-width:761px) and (max-height:840px){
-  .hero{min-height:0; padding-top:2.75rem; padding-bottom:2.6rem}
-  .hero h1{font-size:clamp(2.9rem,9.2vw,6.3rem)}
-  .hero .tag{margin-top:.9rem; font-size:clamp(1.02rem,2.6vw,1.22rem)}
-  .hero-ctas{margin-top:1.4rem}
-  .hero-stats{margin-top:1.5rem}
-  .scroll-cue{margin-top:1.6rem}
-  body.subpage main > section:first-child{padding-top:clamp(5.5rem,10vw,6.5rem)}
-}
+  .final{text-align:center;padding:72px 0 88px}
+  .final h2{max-width:18em;margin:0 auto}
+  .final .play-btn{margin-top:32px}
+  footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--ink-dim);font-size:14.5px}
+  footer nav{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:20px}
+  footer a{color:var(--ink-soft);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  footer a:hover{color:var(--gold)}
+  footer p{max-width:62em}
 </style>
 </head>
-<body class="subpage">
-
-<div class="glowfield" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="embers" aria-hidden="true"></canvas>
-<div id="flash" aria-hidden="true"></div>
-
-
-<header class="web-topbar">
-  <button type="button" class="web-menu-btn" id="webMenuBtn" aria-expanded="false" aria-controls="webMenuPanel" aria-label="Open menu">☰</button>
-  <a class="brand" href="/">CARD CAULDRON TCG</a>
-  <a class="store-btn" href="https://www.ebay.com/str/cardcauldrontcg" target="_blank" rel="noopener">eBay Store ↗</a>
-  <div class="web-menu-panel" id="webMenuPanel" hidden>
-    <a href="/">Home</a>
-    <a href="/shop.html">Shop</a>
-    <a href="/sets.html">Browse by Set</a>
-    <a href="/bulk.html">We Buy Bulk</a>
-    <a href="/app.html">Real or Replica</a>
-    <a href="/arcade.html">Arcade</a>
-    <a href="/demo/">Demo — Real or Replica</a>
-    <a href="/ask.html">Ask the Office</a>
-    <a href="/about.html">About</a>
-    <span class="web-menu-label">Demo — Real or Replica</span>
-    <a href="/demo/">Demo home</a>
-    <a href="/demo/">Check a card</a>
-    <a href="/demo/">Mini games</a>
-    <a href="/demo/">My Binders</a>
-    <a href="/demo/">Checks &amp; Plan</a>
-    <a href="/demo/">Tells</a>
-    <span class="web-menu-label">Follow the shop</span>
-    <a href="https://www.ebay.com/str/cardcauldrontcg" target="_blank" rel="noopener">eBay Store ↗</a>
-    <a href="https://discord.gg/Aj4ahGsSx" target="_blank" rel="noopener">Discord ↗</a>
-    <a href="https://www.instagram.com/sabastiancardcauldron" target="_blank" rel="noopener">Instagram ↗</a>
-    <a href="https://www.tiktok.com/@thecardcauldrontcg" target="_blank" rel="noopener">TikTok ↗</a>
-    <span class="web-menu-label">Background</span>
-    <button type="button" class="web-bg-btn" data-bg="current" aria-pressed="true">Current — keep as is</button>
-    <button type="button" class="web-bg-btn" data-bg="flames">Animated — Flames</button>
-    <button type="button" class="web-bg-btn" data-bg="bubbles">Animated — Bubbles</button>
-    <button type="button" class="web-bg-btn" data-bg="stars">Animated — Stars</button>
-    <button type="button" class="web-bg-btn" data-bg="ember">Animated — Ember sparks</button>
-    <button type="button" class="web-bg-btn" data-bg="waves">Animated — Waves</button>
-    <button type="button" class="web-bg-btn" data-bg="mist">Animated — Cauldron mist</button>
-    <button type="button" class="web-bg-btn" data-bg="calm">Calm — no animation</button>
-    <label style="display:block;padding:.5rem .8rem;font-weight:800;">Add your own background <input type="file" id="webBgCustom" accept="image/*" style="display:block;margin-top:.4rem;width:100%;"></label>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- ============ GUIDEBOOK ============ -->
-  <section id="guidebook">
-    <div class="sec-head pop">
-      <div class="num">The guidebook</div>
-      <h2>Photographing holo cards <em>without glare</em></h2>
-      <p>Selling your own cards? A holo photographed badly looks like a damaged card — and a good card photographed well sells itself. This is the exact method we use at the shop, written down by <b>Noor</b> for any collector with a phone and a lamp.</p>
-    </div>
-    <div class="guide-grid">
-      <div class="cardbox pop">
-        <div class="num" style="font-family:Cinzel,serif; color:var(--ember); letter-spacing:.2em; font-size:.75rem; font-weight:700">PART ONE — LIGHT FIRST</div>
-        <h3>Set the light before the shot</h3>
-        <div class="steps">
-          <div><b>1</b><p><strong>Kill the flash.</strong> A built-in flash fires straight at the foil and bounces straight back — that's the white hotspot that eats the artwork. Off, always.</p></div>
-          <div><b>2</b><p><strong>One soft light, off to the side.</strong> A window in daytime, or a lamp at roughly 45° to the card. Soft and sideways beats bright and head-on.</p></div>
-          <div><b>3</b><p><strong>Dark, plain background.</strong> A dark mat or cloth stops stray reflections bouncing into the foil — and makes the pattern pop.</p></div>
-        </div>
-      </div>
-      <details class="cardbox cardbox-fold"><summary>
-        <div class="num" style="font-family:Cinzel,serif; color:var(--ember); letter-spacing:.2em; font-size:.75rem; font-weight:700">PART TWO — SHOOT THE SHINE</div>
-        <h3>Tilt the card, not the camera</h3>
-        <p class="fold-hint-line"><span class="fold-hint">— TAP TO OPEN ▾</span></p></summary><div class="steps">
-          <div><b>4</b><p><strong>Tilt the card, not the camera.</strong> Rock the card slowly under the light until the holo pattern lights up — then hold it right there and shoot.</p></div>
-          <div><b>5</b><p><strong>Shoot at a slight tilt.</strong> A few degrees off square lets the reflection slide off the art window instead of sitting on top of it.</p></div>
-          <div><b>6</b><p><strong>Use the foil pattern.</strong> On holos and reverse holos the pattern <em>is</em> the product — a good listing photo shows it sweeping across the card, not hiding from it.</p></div>
-          <div><b>7</b><p><strong>Fill the frame.</strong> Card edge to card edge: no sleeve borders, no scanner bed, no background clutter.</p></div>
-          <div><b>8</b><p><strong>Zoom in before you list.</strong> Name, set number and HP sharp and readable? If the shot is dark or mushy, retake it — a blurry photo reads as a hidden flaw.</p></div>
-        </div>
-      </details>
-    </div>
-    <p class="byline">Written by Noor 🦉 — the same standard we hold our own listing photos to. When one of ours misses it, it lands in the corrections log above.</p>
-  </section>
-
-  <!-- ============ GRADER LABEL TIMELINE ============ -->
-  <section id="slabs-timeline">
-    <div class="sec-head pop">
-      <div class="num">Slab school</div>
-      <h2>Grader labels, <em>era by era</em></h2>
-      <p>Grading companies redesign their labels every few years — which means the label on a slab tells you <b>when it was graded</b>, and that has to agree with its cert number. Gauge walks the eras of the big four.</p>
-    </div>
-    <div class="timeline">
-      <div class="grader pop">
-        <h3>PSA</h3>
-        <div class="era"><div class="when">1991 – 2016</div><p><b>The classic label.</b> Red-and-white design with the cert number printed right on the front label. Label stock, fonts and the hologram changed several times across these years — two genuine vintage-era slabs can look noticeably different from each other.</p></div>
-        <div class="era"><div class="when">2017 redesign</div><p><b>The modern label arrives.</b> Cleaner layout, and a QR code plus the “lighthouse” hologram moved to the back of the label, tying every slab to PSA's online cert lookup.</p></div>
-        <div class="era"><div class="when">2023 – today</div><p><b>NFC joins in.</b> Tap a phone to a current label and the cert page opens. Cert numbers on modern print runs run far beyond the early series — the number's length itself is an era clue.</p></div>
-      </div>
-      <div class="grader pop">
-        <h3>CGC Cards</h3>
-        <div class="era"><div class="when">2020 launch</div><p><b>The blue label era.</b> CGC entered card grading with bright blue labels — cert number on the front label, verifiable on CGC's site. Some early tiers printed subgrades on the label.</p></div>
-        <div class="era"><div class="when">2023 rebrand</div><p><b>CGC Trading Cards becomes CGC Cards</b>, with redesigned labels across the board. The top of the scale got its own look: a <b>Pristine 10 wears a gold label</b>.</p></div>
-        <div class="era"><div class="when">Today</div><p>Cert lookup and population reports live on CGC's site. When you check a CGC slab, the label design has to match the era its cert number was issued in.</p></div>
-      </div>
-      <div class="grader pop">
-        <h3>TAG</h3>
-        <div class="era"><div class="when">2022 launch</div><p><b>The new kid, built around a QR code.</b> Every TAG label carries a code that opens the card's Digital Report — high-resolution scans of the exact card plus the full score breakdown behind the grade.</p></div>
-        <div class="era"><div class="when">Today</div><p>TAG uses its own grade names at the top (a TAG 10 comes in <b>Pristine</b> and <b>Gem Mint</b> flavors) — so read the digital report, not just the number on the case.</p></div>
-      </div>
-      <div class="grader pop">
-        <h3>BGS — Beckett</h3>
-        <div class="era"><div class="when">1999 – today</div><p><b>The color-coded label.</b> Gold at the top — 9.5 Gem Mint and the 10 Pristine — silver at 9, white below. BGS prints <b>subgrades</b> (centering, edges, corners, surface) right on the label, and they're part of the check: subgrades that can't add up to the headline grade are a classic fake tell.</p></div>
-        <div class="era"><div class="when">The cert</div><p>BGS cert numbers appear on the label insert (the back on many eras) and verify in Beckett's online lookup. Match the cert, then match the card inside the case to what the cert describes.</p></div>
-      </div>
-      <details class="cardbox cardbox-fold"><summary>
-        <h3>Why the era matters</h3>
-        <p class="fold-hint-line"><span class="fold-hint">— TAP TO OPEN ▾</span></p></summary><p style="color:var(--muted)">A slab's <b style="color:var(--ink)">label design and cert number have to agree</b>. A brand-new label design carrying an old-era cert range — or a vintage label wrapped around a fresh, ultra-long cert number — doesn't add up, and it's exactly how cloned-cert fake slabs get caught. Counterfeiters copy <em>real</em> cert numbers, so a clean lookup is step one, never the whole check: confirm the card inside the case is the card the cert describes, then compare the label against the right era above.</p>
-      </details>
-    </div>
-    <p class="byline">Walked by Gauge 📏 — general reference, kept to how the labels changed; when in doubt, the grader's own cert lookup is the final word.</p>
-  </section>
-
-  <!-- ============ FAKE OF THE WEEK ============ -->
-  <section id="fakeweek">
-    <div class="sec-head pop">
-      <div class="num">Fake of the week</div>
-      <h2>Learn the fakes <em>we've held</em></h2>
-      <p>Every pair below comes out of <b>our own checking files</b>: counterfeits that reached this shop in an October 2026 trade lot, caught by our checks and pulled the same night — <b>never listed, never sold</b>. The genuine side of each pair is the official reference image of the real card. Study the difference; it's the cheapest education in the hobby. It's the same checking eye behind <b>Real or Replica</b>, our Pokémon card checker — learn the tells and you'll spot a fake before it costs you.</p>
-    </div>
-    <div class="promise pop">
-      <p><strong>Try it yourself — the 10-second light test.</strong> Hold a card up to a phone flashlight or a bright lamp. A genuine card's core blocks the light — at most you see a dull shadow. If the card <b>glows through, bright and translucent</b>, it isn't real. That test caught the Charizard GX and Salazzle GX below.</p>
-    </div>
-
-    <div class="fakepair pop">
-      <figure class="fakefig is-fake">
-        <div class="phwrap">
-          <img loading="lazy" decoding="async" src="assets/fake-charizard-gx.webp" alt="KNOWN FAKE — educational sample: counterfeit Charizard GX SM60 from the shop's October 2026 trade lot, photographed by the shop; gritty speckled print across the whole face" width="900" height="1200" />
-          <span class="flag flag-fake">✕ Known fake — educational sample</span>
-        </div>
-        <figcaption>
-          <h3>Charizard GX · SM60 — the fake</h3>
-          <p>Failed the light test — it <b>glowed translucent</b>. In the photo: a uniform sandy grit covers the whole face, even the flat silver bars that are smooth metal on a real card; the print behind the attack text is muddy and speckled; the tiny bottom print is mush and the Water weakness icon collapses into a blob.</p>
-        </figcaption>
-      </figure>
-      <figure class="fakefig is-real">
-        <div class="phwrap">
-          <img loading="lazy" decoding="async" src="assets/genuine-charizard-gx.webp" alt="GENUINE — reference: the real Charizard GX SM60 (official card image); smooth cream-to-gold gradient behind the attack text, crisp small print" width="734" height="1024" />
-          <span class="flag flag-real">✓ Genuine — reference</span>
-        </div>
-        <figcaption>
-          <h3>Charizard GX · SM60 — the genuine card</h3>
-          <p>Same card, official reference. The print behind the attacks is a <b>smooth cream-to-gold gradient</b>, the small print is crisp, and the weakness icon carries its detail. Side by side, the fake's grit gives it away.</p>
-        </figcaption>
-      </figure>
-    </div>
-
-    <div class="fakepair pop">
-      <figure class="fakefig is-fake">
-        <div class="phwrap">
-          <img loading="lazy" decoding="async" src="assets/fake-salazzle-gx.webp" alt="KNOWN FAKE — educational sample: counterfeit Salazzle GX 132/147 from Burning Shadows, from the shop's October 2026 trade lot, photographed by the shop" width="900" height="1200" />
-          <span class="flag flag-fake">✕ Known fake — educational sample</span>
-        </div>
-        <figcaption>
-          <h3>Salazzle GX · 132/147 — the fake</h3>
-          <p>The second light-test catch of the lot: held to a lamp, this one <b>glowed straight through</b>. Genuine card stock has an opaque core — a real Salazzle GX held to the same light shows nothing but a dim shadow.</p>
-        </figcaption>
-      </figure>
-      <figure class="fakefig is-real">
-        <div class="phwrap">
-          <img loading="lazy" decoding="async" src="assets/genuine-salazzle-gx.webp" alt="GENUINE — reference: the real Salazzle GX 132/147 from Burning Shadows (official card image)" width="734" height="1024" />
-          <span class="flag flag-real">✓ Genuine — reference</span>
-        </div>
-        <figcaption>
-          <h3>Salazzle GX · 132/147 — the genuine card</h3>
-          <p>The real Burning Shadows printing, official reference. Compare the finish and the print quality — then remember the test that actually caught it costs ten seconds and a phone light.</p>
-        </figcaption>
-      </figure>
-    </div>
-
-    <details class="mini-fold"><summary>Pair 3 — Mewtwo EX, printed “XY106” <span class="fold-hint">— TAP TO OPEN ▾</span></summary>
-<div class="fakepair pop">
-      <figure class="fakefig is-fake">
-        <div class="phwrap">
-          <img loading="lazy" decoding="async" src="assets/fake-mewtwo-ex.webp" alt="KNOWN FAKE — educational sample: counterfeit Mewtwo EX printed with the number XY106, from the shop's October 2026 trade lot, photographed by the shop" width="900" height="1200" />
-          <span class="flag flag-fake">✕ Known fake — educational sample</span>
-        </div>
-        <figcaption>
-          <h3>Mewtwo EX · printed “XY106” — the fake</h3>
-          <p>Two tells in one card. It <b>failed the light test</b> — and the number is a lie: XY106 belongs to a Gyarados EX. The genuine card with this art and text is <b>XY107, a full art</b>; the fake squeezes that art into a half-art frame. A number that doesn't match the card is a fake all by itself.</p>
-        </figcaption>
-      </figure>
-      <figure class="fakefig is-real">
-        <div class="phwrap">
-          <img loading="lazy" decoding="async" src="assets/genuine-mewtwo-ex.webp" alt="GENUINE — reference: the real Mewtwo EX XY107 (official card image), a full-art card" width="734" height="1024" />
-          <span class="flag flag-real">✓ Genuine — reference</span>
-        </div>
-        <figcaption>
-          <h3>Mewtwo EX · XY107 — the genuine card</h3>
-          <p>The real promo: <b>full art, numbered XY107</b>. When a “rare” card's number belongs to a different card entirely, you don't need a loupe — you need to walk away.</p>
-        </figcaption>
-      </figure>
-    </div>
-</details>
-
-    <p class="byline">Shot and captioned by Lens 📷 — three of the seven fakes from that lot; the other four (a TAG TEAM Latias &amp; Latios GX, Leafeon GX, Florges EX and Toxapex GX) were obvious in hand and were destroyed that night. Fakes that reach this shop go in the files, never in a listing.</p>
-  </section>
-
-  <!-- ============ HOLO OR NOT? ============ -->
-  <section id="holornot">
-    <div class="sec-head pop">
-      <div class="num">Noor — holo or not?</div>
-      <h2>Holo or <em>Not?</em></h2>
-      <p>Half the questions at this desk are the same one: <i>is this a reverse holo?</i> Here's the tell, the way we check it in the shop — then three rounds to prove you've got it. Tilt the card under a light and look at <b>where the shine lives</b>.</p>
-    </div>
-    <div class="hon-rule">
-      <div class="hon-card pop">
-        <h3>🔄 Reverse Holo</h3>
-        <p>The shine covers the <b>whole card body</b> — the set's pattern is woven through the background, and you can see it <b>behind the attack text</b>. The art window itself stays plain.</p>
-      </div>
-      <div class="hon-card pop d1">
-        <h3>✨ Regular Holo</h3>
-        <p>The foil lives <b>only in the art window</b>. Below it, the text box is flat, matte cardboard — no pattern, no shine, no argument.</p>
-      </div>
-      <div class="hon-card pop d2">
-        <h3>🧊 Not Holo</h3>
-        <p><b>No shine anywhere</b> — not the art, not the body. Under the light it stays flat and honest. Plenty of great cards are plain; plain is not a flaw.</p>
-      </div>
-    </div>
-    <div class="quiz-card pop" data-quiz data-answer="reverse">
-      <div class="qnum">Round 1 — under the light</div>
-      <p class="qdesc">The sparkle runs across the whole card. Behind the attack names you can make out the set's pattern, woven into the card body itself — but the picture window looks ordinary. What are you holding?</p>
-      <div class="quiz-opts">
-        <button type="button" data-pick="reverse">Reverse Holo</button>
-        <button type="button" data-pick="holo">Regular Holo</button>
-        <button type="button" data-pick="flat">Not Holo</button>
-      </div>
-      <p class="quiz-fb" aria-live="polite"></p>
-    </div>
-    <div class="quiz-card pop" data-quiz data-answer="holo">
-      <div class="qnum">Round 2 — under the light</div>
-      <p class="qdesc">The artwork blazes when you tilt it — stars and swirls in the picture window. But the text box underneath is flat matte, with no pattern behind the moves at all. What are you holding?</p>
-      <div class="quiz-opts">
-        <button type="button" data-pick="reverse">Reverse Holo</button>
-        <button type="button" data-pick="holo">Regular Holo</button>
-        <button type="button" data-pick="flat">Not Holo</button>
-      </div>
-      <p class="quiz-fb" aria-live="polite"></p>
-    </div>
-    <div class="quiz-card pop" data-quiz data-answer="flat">
-      <div class="qnum">Round 3 — under the light</div>
-      <p class="qdesc">You tilt it slow, left and right, under a good lamp. Nothing catches. The art is flat, the body is flat, the whole card just sits there being cardboard. What are you holding?</p>
-      <div class="quiz-opts">
-        <button type="button" data-pick="reverse">Reverse Holo</button>
-        <button type="button" data-pick="holo">Regular Holo</button>
-        <button type="button" data-pick="flat">Not Holo</button>
-      </div>
-      <p class="quiz-fb" aria-live="polite"></p>
-    </div>
-    <p><span id="honScore">Score: 0 of 3 rounds settled.</span> Drawn examples, honestly labeled — the real test is your card, a lamp, and a slow tilt. When a listing here says Reverse Holo, this is the check it passed.</p>
-    <p class="byline">Taught by Noor 🦉 — pattern behind the text is the whole secret; everything else is confidence.</p>
-  </section>
-
-</main>
-
-<footer>
-  <div class="disp">CARD CAULDRON TCG</div>
-  <p class="loop-line"><span class="loop-tag">THE LOOP</span> — One shop, every door open — follow anywhere, find us everywhere.</p>
-  <nav class="social-row" aria-label="Card Cauldron TCG everywhere">
-    <a href="https://www.ebay.com/str/cardcauldrontcg" target="_blank" rel="noopener">eBay Store</a>
-    <a href="https://discord.gg/Aj4ahGsSx" target="_blank" rel="noopener">Discord</a>
-    <a href="https://www.instagram.com/sabastian0392" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.youtube.com/@CardCauldronTCG" target="_blank" rel="noopener">YouTube</a>
-    <a href="https://www.tiktok.com/@thecardcauldrontcg" target="_blank" rel="noopener">TikTok</a>
-    <a href="https://www.facebook.com/profile.php?id=1412438935277177" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://www.pinterest.com/caudillsabastian6" target="_blank" rel="noopener">Pinterest</a>
-  </nav>
-  <p><a href="/about.html#contact">Need help? Talk to a human →</a></p>
-  <p><a href="/privacy.html">Privacy Policy</a></p>
-  <p>Brewed fresh daily in Van Wert, Ohio. Every purchase supports a real collector — and milestone customers win real prizes.</p>
-  <p>Sound: our own Card Cauldron Anthem — off until you tap.</p>
-  <p>Pokémon and all respective names are trademark &amp; © of Nintendo, Creatures Inc. and GAME FREAK inc. This is an independent reseller shop, not affiliated with Nintendo or The Pokémon Company.</p>
-</footer>
-
-<button id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle the Card Cauldron background sound">🔊 Cauldron Sound <span class="snd-state">Off</span></button>
-<audio id="anthem" src="assets/site-sound-loop.mp3" loop preload="none"></audio>
-
-<script>
-(function(){
-  "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var STORE = "https://www.ebay.com/str/cardcauldrontcg";
-  function itm(id){ return "https://www.ebay.com/itm/" + id; }
-
-  /* ---------- catalog grid (tiles are static HTML; the script enhances them) ---------- */
-  var grid = document.getElementById("catalogGrid");
-
-  /* ---------- Rip a Sample Pack (dealt from the page's own live catalog tiles) ---------- */
-  var ripBtn = document.getElementById("ripBtn");
-  var packHand = document.getElementById("packHand");
-  if (ripBtn && packHand && grid){
-    var stock = Array.prototype.map.call(grid.querySelectorAll(".tile"), function(tile){
-      var img = tile.querySelector(".ph img");
-      var buy = tile.querySelector(".buy");
-      var name = tile.querySelector("h3");
-      return { src: img.getAttribute("src"), alt: img.getAttribute("alt"), name: name.textContent, href: buy.getAttribute("href") };
-    });
-    ripBtn.addEventListener("click", function(){
-      var pool = stock.slice();
-      var dealt = [];
-      while (dealt.length < 5 && pool.length){
-        dealt.push(pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
-      }
-      packHand.innerHTML = "";
-      dealt.forEach(function(c, i){
-        var a = document.createElement("a");
-        a.className = "dealt";
-        a.href = c.href; a.target = "_blank"; a.rel = "noopener";
-        if (!reduced) a.style.animationDelay = (i * 90) + "ms";
-        var im = document.createElement("img");
-        im.src = c.src; im.alt = c.alt; im.loading = "lazy";
-        var sp = document.createElement("span");
-        sp.textContent = c.name;
-        a.appendChild(im); a.appendChild(sp);
-        packHand.appendChild(a);
-      });
-      ripBtn.textContent = "Rip another";
-    });
-  }
-
-  /* ---------- filter chips ---------- */
-  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  chips.forEach(function(chip){
-    chip.addEventListener("click", function(){
-      chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
-      chip.setAttribute("aria-pressed","true");
-      var f = chip.getAttribute("data-filter");
-      Array.prototype.forEach.call(grid.children, function(tile){
-        var show = f==="all" || tile.getAttribute("data-cats").split(" ").indexOf(f) !== -1;
-        tile.classList.toggle("hide", !show);
-        if (show){ tile.classList.remove("in"); void tile.offsetWidth; tile.classList.add("in"); }
-      });
-    });
-  });
-
-  /* ---------- scroll reveals ---------- */
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  }, {threshold:.05, rootMargin:"0px 0px 60% 0px"});
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".pop:not(.in), .zoom:not(.in)"));
-  revealEls.forEach(function(el){ io.observe(el); });
-  /* failsafe: anything near the reader's path reveals even if IO is slow */
-  var sweepCount = 0;
-  var sweep = setInterval(function(){
-    sweepCount++;
-    var limit = (window.scrollY || 0) + window.innerHeight * 3.2;
-    revealEls.forEach(function(el){
-      if (!el.classList.contains("in") && el.getBoundingClientRect().top + (window.scrollY||0) < limit){
-        el.classList.add("in"); io.unobserve(el);
-      }
-    });
-    if (sweepCount > 30) clearInterval(sweep);
-  }, 300);
-  /* final curtain lift: nothing on the page may stay hidden */
-  setTimeout(function(){
-    revealEls.forEach(function(el, idx){
-      if (!el.classList.contains("in")){
-        setTimeout(function(){ el.classList.add("in"); io.unobserve(el); }, idx * 45);
-      }
-    });
-  }, 3800);
-
-  /* ---------- ticker: duplicate track for seamless loop ---------- */
-  var track = document.getElementById("tickerTrack");
-  if (track){ track.innerHTML += track.innerHTML; }
-
-  /* ---------- parallax (transform-only, rAF-throttled) ---------- */
-  var pEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
-  var ticking = false;
-  function parallax(){
-    var y = window.scrollY || window.pageYOffset;
-    pEls.forEach(function(el){
-      var sp = parseFloat(el.getAttribute("data-parallax"));
-      el.style.transform = "translate3d(0," + (y*sp*-0.35).toFixed(1) + "px,0)";
-    });
-    ticking = false;
-  }
-  if (!reduced && pEls.length){
-    window.addEventListener("scroll", function(){
-      if (!ticking){ ticking = true; requestAnimationFrame(parallax); }
-    }, {passive:true});
-  }
-
-  /* ---------- 3D tilt on catalog tiles (pauses on press & keyboard focus, so a Buy button never moves mid-click) ---------- */
-  if (!reduced && grid && window.matchMedia("(pointer: fine)").matches){
-    Array.prototype.forEach.call(grid.children, function(tile){
-      var held = false;
-      tile.addEventListener("pointermove", function(ev){
-        if (held) return;
-        var r = tile.getBoundingClientRect();
-        var rx = ((ev.clientY - r.top)/r.height - .5) * -9;
-        var ry = ((ev.clientX - r.left)/r.width - .5) * 11;
-        tile.style.transform = "perspective(800px) rotateX("+rx.toFixed(2)+"deg) rotateY("+ry.toFixed(2)+"deg) translateY(-4px)";
-      });
-      tile.addEventListener("pointerdown", function(){ held = true; tile.style.transform = ""; });
-      window.addEventListener("pointerup", function(){ held = false; });
-      tile.addEventListener("focusin", function(){ held = true; tile.style.transform = ""; });
-      tile.addEventListener("focusout", function(){ held = false; });
-      tile.addEventListener("pointerleave", function(){ tile.style.transform = ""; });
-    });
-  }
-
-  /* ---------- lightning ---------- */
-  var flash = document.getElementById("flash");
-  var bolts = [document.getElementById("bolt1"), document.getElementById("bolt2")].filter(function(b){ return !!b; });
-  function strike(){
-    if (!bolts.length) return;
-    if (window.scrollY < window.innerHeight * 1.1){
-      var b = bolts[Math.floor(Math.random()*bolts.length)];
-      b.classList.remove("zap"); void b.offsetWidth; b.classList.add("zap");
-      flash.style.transition = "none"; flash.style.opacity = ".06";
-      setTimeout(function(){ flash.style.transition = "opacity .5s ease"; flash.style.opacity = "0"; }, 80);
-    }
-    setTimeout(strike, 10000 + Math.random()*12000);
-  }
-  if (!reduced) setTimeout(strike, 1600);
-
-  /* ---------- ember particles ---------- */
-  var cv = document.getElementById("embers"), ctx = cv.getContext("2d");
-  var W, H, parts = [], MAXP = window.innerWidth < 640 ? 34 : 60;
-  function sizeCanvas(){
-    W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
-  }
-  function newPart(seed){
-    return {
-      x: Math.random()*W, y: seed ? Math.random()*H : H + 10,
-      r: .8 + Math.random()*2.2, s: .35 + Math.random()*.95,
-      drift: (Math.random()-.5)*.4, wob: Math.random()*Math.PI*2,
-      hue: 18 + Math.random()*38, a: .35 + Math.random()*.5
-    };
-  }
-  function tickEmbers(){
-    ctx.clearRect(0,0,W,H);
-    for (var i=0;i<parts.length;i++){
-      var p = parts[i];
-      p.wob += .02; p.y -= p.s; p.x += p.drift + Math.sin(p.wob)*.3;
-      if (p.y < -12 || p.x < -12 || p.x > W+12) parts[i] = p = newPart(false);
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      ctx.fillStyle = "hsla("+p.hue+", 95%, 58%, "+p.a+")";
-      ctx.shadowColor = "hsla("+p.hue+", 95%, 55%, .9)"; ctx.shadowBlur = 8;
-      ctx.fill();
-    }
-    ctx.shadowBlur = 0;
-    if (!document.hidden) requestAnimationFrame(tickEmbers);
-  }
-  if (!reduced){
-    sizeCanvas();
-    for (var i=0;i<MAXP;i++) parts.push(newPart(true));
-    requestAnimationFrame(tickEmbers);
-    window.addEventListener("resize", sizeCanvas, {passive:true});
-    document.addEventListener("visibilitychange", function(){ if (!document.hidden) requestAnimationFrame(tickEmbers); });
-  }
-
-  /* ---------- Cauldron List signup (in-page panel; mailto only fires from the send button) ---------- */
-  var SHOP_EMAIL = "caudillsabastian6@gmail.com";
-  var cBtn = document.getElementById("cauldronBtn");
-  var cPanel = document.getElementById("cauldronPanel");
-  var cEmail = document.getElementById("cauldronEmail");
-  var cauldronMode = "list";
-  var cauldronModes = {
-    list: {
-      label: "Your email — so the first-dibs drops can find you:",
-      subject: "Join the Cauldron List",
-      body: "Add me to the Cauldron List — first dibs on new drops, restocks and giveaways."
-    },
-    drops: {
-      label: "Your email — for drop alerts + first dibs on the next releases:",
-      subject: "Join the Cauldron List — Drop Alerts",
-      body: "Add me to the Cauldron List for DROP ALERTS + first dibs.\n\nDrops I'm watching: the 30th Celebration launch (Oct 30, 2026) and Delta Reign + the 30th Celebration UPC (Nov 6, 2026)."
-    },
-    want: {
-      label: "Your email — so we can reply about your want / sell list:",
-      subject: "Want list / Sell to Card Cauldron TCG",
-      body: "Hi Card Cauldron — here's my want / sell message:\n\nCard(s) I want you to source next:\n\nCard(s) I have to sell (what they are + roughly how many):\n"
-    }
-  };
-  var cLabel = cPanel ? cPanel.querySelector("label") : null;
-  function setCauldronMode(m){
-    cauldronMode = cauldronModes[m] ? m : "list";
-    if (cLabel) cLabel.textContent = cauldronModes[cauldronMode].label;
-  }
-  if (cBtn && cPanel){
-    cBtn.addEventListener("click", function(){
-      setCauldronMode("list");
-      if (cPanel.hasAttribute("hidden")){
-        cPanel.removeAttribute("hidden");
-        cBtn.setAttribute("aria-expanded","true");
-        try { cEmail.focus({preventScroll:true}); } catch(e){ cEmail.focus(); }
-      } else {
-        cPanel.setAttribute("hidden","");
-        cBtn.setAttribute("aria-expanded","false");
-      }
-    });
-    document.getElementById("cauldronSend").addEventListener("click", function(){
-      var v = (cEmail.value || "").trim();
-      var mode = cauldronModes[cauldronMode];
-      var body = mode.body +
-                 (v ? "\n\nMy email: " + v : "");
-      var a = document.createElement("a");
-      a.href = "mailto:" + SHOP_EMAIL +
-        "?subject=" + encodeURIComponent(mode.subject) +
-        "&body=" + encodeURIComponent(body);
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    });
-    document.getElementById("cauldronCopy").addEventListener("click", function(){
-      var note = document.getElementById("cauldronCopied");
-      function done(){ note.textContent = "Copied ✓"; setTimeout(function(){ note.textContent = ""; }, 2600); }
-      function fallbackCopy(){
-        var ta = document.createElement("textarea");
-        ta.value = SHOP_EMAIL;
-        ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); } catch(e){}
-        document.body.removeChild(ta);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(SHOP_EMAIL).then(done, function(){ fallbackCopy(); done(); });
-      } else { fallbackCopy(); done(); }
-    });
-    /* drop-alert + want/sell buttons elsewhere on the page open this same panel, in their mode */
-    Array.prototype.forEach.call(document.querySelectorAll("[data-open-cauldron]"), function(btn){
-      btn.addEventListener("click", function(){
-        setCauldronMode(btn.getAttribute("data-open-cauldron"));
-        if (cPanel.hasAttribute("hidden")){
-          cPanel.removeAttribute("hidden");
-          cBtn.setAttribute("aria-expanded","true");
-        }
-        var contact = document.getElementById("contact");
-        if (contact) contact.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
-        setTimeout(function(){
-          try { cEmail.focus({preventScroll:true}); } catch(e){ cEmail.focus(); }
-        }, reduced ? 0 : 500);
-      });
-    });
-  }
-
-  /* ---------- the Cauldron List panel lives on the About page: pages without it send its buttons there ---------- */
-  if (!(cBtn && cPanel)){
-    Array.prototype.forEach.call(document.querySelectorAll("[data-open-cauldron]"), function(btn){
-      btn.addEventListener("click", function(){ window.location.href = "/about.html#contact"; });
-    });
-  }
-
-  /* ---------- want-list strip: copy the shop address ---------- */
-  var wantCopy = document.getElementById("wantCopy");
-  if (wantCopy){
-    wantCopy.addEventListener("click", function(){
-      var note = document.getElementById("wantCopied");
-      function done(){ note.textContent = "Copied ✓"; setTimeout(function(){ note.textContent = ""; }, 2600); }
-      function fallbackCopy(){
-        var ta = document.createElement("textarea");
-        ta.value = SHOP_EMAIL;
-        ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); } catch(e){}
-        document.body.removeChild(ta);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(SHOP_EMAIL).then(done, function(){ fallbackCopy(); done(); });
-      } else { fallbackCopy(); done(); }
-    });
-  }
-
-  /* ---------- Cauldron Sound: our own anthem, off until tapped, never autoplay ---------- */
-  var sndBtn = document.getElementById("soundToggle");
-  var anthem = document.getElementById("anthem");
-  if (sndBtn && anthem){
-    var sndState = sndBtn.querySelector(".snd-state");
-    var sndOn = false;          /* visitor has turned sound on this visit */
-    var sndWasOn = false;       /* it was playing before a hide/blur pause */
-    var rampTimer = null;
-    var BASE_VOL = 0.35, DUCK_VOL = 0.08;
-    function setSndLabel(){
-      sndState.textContent = sndOn ? "On" : (sndBtn.classList.contains("ready") ? "Tap for sound" : "Off");
-    }
-    try {
-      if (window.localStorage && localStorage.getItem("cauldronSound") === "on"){
-        sndBtn.classList.add("ready");   /* remembered ON — but audio still waits for the first tap */
-      }
-    } catch(e){}
-    setSndLabel();
-    function saveSnd(v){ try { if (window.localStorage) localStorage.setItem("cauldronSound", v); } catch(e){} }
-    function rampTo(target, ms){
-      if (rampTimer) clearInterval(rampTimer);
-      var start = anthem.volume, diff = target - start, steps = Math.max(1, Math.round(ms/30)), n = 0;
-      rampTimer = setInterval(function(){
-        n++;
-        anthem.volume = Math.min(1, Math.max(0, start + diff * (n/steps)));
-        if (n >= steps){ clearInterval(rampTimer); rampTimer = null; }
-      }, 30);
-    }
-    sndBtn.addEventListener("click", function(){
-      if (!sndOn){
-        sndOn = true;
-        sndBtn.classList.remove("ready");
-        sndBtn.setAttribute("aria-pressed", "true");
-        anthem.volume = BASE_VOL;
-        var p = anthem.play();
-        if (p && p.catch) p.catch(function(){});
-        saveSnd("on");
-      } else {
-        sndOn = false; sndWasOn = false;
-        sndBtn.setAttribute("aria-pressed", "false");
-        anthem.pause();
-        saveSnd("off");
-      }
-      setSndLabel();
-    });
-    /* duck under any video on the page while it plays, restore after */
-    Array.prototype.forEach.call(document.querySelectorAll("video"), function(v){
-      v.addEventListener("play", function(){ if (sndOn && !anthem.paused) rampTo(DUCK_VOL, 600); });
-      function unduck(){ if (sndOn && !anthem.paused) rampTo(BASE_VOL, 600); }
-      v.addEventListener("pause", unduck);
-      v.addEventListener("ended", unduck);
-    });
-    /* pause when the tab/app loses visibility or focus; resume on return only if it was on */
-    function sndHide(){
-      if (sndOn && !anthem.paused){ sndWasOn = true; anthem.pause(); }
-    }
-    function sndShow(){
-      if (sndOn && sndWasOn && !document.hidden){
-        sndWasOn = false;
-        var p = anthem.play();
-        if (p && p.catch) p.catch(function(){});
-      }
-    }
-    document.addEventListener("visibilitychange", function(){
-      if (document.hidden) sndHide(); else sndShow();
-    });
-    window.addEventListener("blur", sndHide);
-    window.addEventListener("focus", sndShow);
-  }
-
-  /* ---------- binder labels: print just the label sheet ---------- */
-  var printBtn = document.getElementById("printLabels");
-  if (printBtn){
-    printBtn.addEventListener("click", function(){ window.print(); });
-  }
-
-  /* ---------- Drop-day countdowns: live timers to the real release dates ---------- */
-  var cdCards = Array.prototype.slice.call(document.querySelectorAll("[data-countdown]"));
-  if (cdCards.length){
-    function cdPad(n){ return (n < 10 ? "0" : "") + n; }
-    function cdSet(card, key, val){
-      var el = card.querySelector('[data-cd="' + key + '"]');
-      if (el) el.textContent = val;
-    }
-    function tickCountdowns(){
-      var now = Date.now();
-      cdCards.forEach(function(card){
-        if (card.classList.contains("is-live")) return;
-        var target = new Date(card.getAttribute("data-countdown")).getTime();
-        var diff = target - now;
-        if (isNaN(target)) return;
-        if (diff <= 0){
-          card.classList.add("is-live");
-          var row = card.querySelector(".cd-row");
-          if (row) row.innerHTML = '<div class="cd-live">Live now</div>';
-          var note = card.querySelector(".cd-note");
-          if (note) note.textContent = "It's out — shop the drop on eBay while it lasts.";
-          return;
-        }
-        cdSet(card, "d", Math.floor(diff / 86400000));
-        cdSet(card, "h", cdPad(Math.floor(diff % 86400000 / 3600000)));
-        cdSet(card, "m", cdPad(Math.floor(diff % 3600000 / 60000)));
-        cdSet(card, "s", cdPad(Math.floor(diff % 60000 / 1000)));
-      });
-    }
-    tickCountdowns();
-    setInterval(tickCountdowns, 1000);
-  }
-
-  /* ---------- Mystery bundle configurator: preview the real bundle, piece by piece ---------- */
-  var cfgItems = Array.prototype.slice.call(document.querySelectorAll(".cfg-item"));
-  if (cfgItems.length){
-    var cfgPieces = document.getElementById("cfgPieces");
-    var cfgCardsEl = document.getElementById("cfgCards");
-    var cfgPackEl = document.getElementById("cfgPack");
-    var cfgExtrasEl = document.getElementById("cfgExtras");
-    var cfgMsg = document.getElementById("cfgMsg");
-    var cfgHolo = document.getElementById("cfgHolo");
-    function updateCfg(){
-      var pieces = 0, cards = 0, extras = 0, pack = false, holo = false;
-      cfgItems.forEach(function(it){
-        var state = it.querySelector(".cfg-state");
-        var on = it.getAttribute("aria-pressed") === "true";
-        if (state) state.textContent = on ? "In your preview ✓" : "Tap to add";
-        if (!on) return;
-        pieces++;
-        cards += parseInt(it.getAttribute("data-cards") || "0", 10);
-        extras += parseInt(it.getAttribute("data-extra") || "0", 10);
-        if (it.getAttribute("data-pack")) pack = true;
-        if (it.getAttribute("data-holo")) holo = true;
-      });
-      if (cfgPieces) cfgPieces.textContent = pieces + " of " + cfgItems.length;
-      if (cfgCardsEl) cfgCardsEl.textContent = cards ? "≈" + cards : "0";
-      if (cfgPackEl) cfgPackEl.textContent = pack ? "In ✓" : "Not previewed";
-      if (cfgExtrasEl) cfgExtrasEl.textContent = extras + " of 5";
-      if (cfgHolo) cfgHolo.hidden = !holo;
-      if (cfgMsg){
-        if (pieces === cfgItems.length) cfgMsg.textContent = "That's the whole bundle — and that's exactly how every $24.99 pack ships: complete.";
-        else if (pieces === 0) cfgMsg.textContent = "Your preview bag is empty. Tap a piece to start building — the real bundle always ships with all of them.";
-        else cfgMsg.textContent = "Preview only — lift pieces out and drop them back in. The real bundle always ships complete at $24.99.";
-      }
-    }
-    cfgItems.forEach(function(it){
-      it.addEventListener("click", function(){
-        it.setAttribute("aria-pressed", it.getAttribute("aria-pressed") === "true" ? "false" : "true");
-        updateCfg();
-      });
-    });
-    updateCfg();
-  }
-})();
-</script>
-<script>
-(function(){
-  "use strict";
-  /* ---------- Holo or Not? quiz ---------- */
-  var NAMES = { reverse: "Reverse Holo", holo: "Regular Holo", flat: "Not Holo" };
-  var WHY = {
-    reverse: "the pattern behind the attack text gives it away — that woven shine across the card body is the reverse-holo tell.",
-    holo: "the foil never leaves the art window; the flat text box underneath is what makes it a regular holo.",
-    flat: "no shine in the art, no shine in the body — flat under the light means not a holo, and that's a fine thing to be."
-  };
-  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-quiz]"));
-  var settled = 0, scoreEl = document.getElementById("honScore");
-  cards.forEach(function(card){
-    var answer = card.getAttribute("data-answer");
-    var fb = card.querySelector(".quiz-fb");
-    var done = false;
-    card.querySelectorAll("[data-pick]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        if (done) return;
-        var pick = btn.getAttribute("data-pick");
-        if (pick === answer){
-          btn.classList.add("right"); done = true; settled++;
-          fb.innerHTML = "<b>That's it — " + NAMES[answer] + ".</b> " + WHY[answer];
-        } else {
-          btn.classList.add("wrong");
-          fb.innerHTML = "<b>Not that one.</b> Look again at where the shine lives — " + WHY[answer].charAt(0).toUpperCase() + WHY[answer].slice(1);
-        }
-        if (scoreEl) scoreEl.textContent = "Score: " + settled + " of 3 rounds settled." + (settled === 3 ? " Desk-certified: you can call a reverse holo at ten paces." : "");
-      });
-    });
-  });
-  /* ---------- Mystery sample wheel ---------- */
-  var SEGMENTS = ["Full-art chase — the 1-in-3 headline slot", "Holo hit — a holo rare rides along",
-    "Reverse holo shine", "Sealed pack pull — unopened, in every bundle",
-    "Keychain + mini notebook — the handmade pair", "Pin-back button — pressed in-house",
-    "Coin + stickers", "Bulk stack builder — set-finishers"];
-  var disc = document.getElementById("wheelDisc");
-  var spinBtn = document.getElementById("wheelSpin");
-  var result = document.getElementById("wheelResult");
-  var rotation = 0, spinning = false;
-  if (disc && spinBtn && result){
-    spinBtn.addEventListener("click", function(){
-      if (spinning) return;
-      spinning = true;
-      var idx = Math.floor(Math.random() * SEGMENTS.length);
-      var target = 360 * 5 + (360 - idx * 45);
-      rotation += target - (rotation % 360);
-      disc.style.transform = "rotate(" + rotation + "deg)";
-      result.textContent = "Spinning…";
-      setTimeout(function(){
-        spinning = false;
-        result.textContent = "\uD83C\uDFB2 Sample spin lands on: " + SEGMENTS[idx] + ". (Sample only — real bundles are packed by hand.)";
-      }, 3300);
-    });
-  }
-})();
-</script>
-<div class="web-dock" aria-label="Site navigation">
-  <a href="/">🏠 Home</a>
-  <a href="/shop.html">🛒 Shop</a>
-  <a href="/sets.html">📚 Sets</a>
-  <a href="/bulk.html">📦 Bulk</a>
-  <a href="/app.html">🔍 App</a>
-  <a href="/demo/">🎮 Demo</a>
-  <a href="/ask.html">💬 Ask</a>
-  <a href="/about.html">ℹ️ About</a>
+<body>
+<div class="bubbles" aria-hidden="true">
+  <span style="left:6%;width:14px;height:14px;animation-duration:17s"></span>
+  <span style="left:14%;width:8px;height:8px;animation-duration:13s;animation-delay:3s"></span>
+  <span style="left:24%;width:20px;height:20px;animation-duration:21s;animation-delay:6s"></span>
+  <span style="left:38%;width:10px;height:10px;animation-duration:15s;animation-delay:1s"></span>
+  <span style="left:52%;width:16px;height:16px;animation-duration:19s;animation-delay:8s"></span>
+  <span style="left:63%;width:8px;height:8px;animation-duration:12s;animation-delay:4s"></span>
+  <span style="left:74%;width:22px;height:22px;animation-duration:23s;animation-delay:2s"></span>
+  <span style="left:85%;width:11px;height:11px;animation-duration:14s;animation-delay:7s"></span>
+  <span style="left:93%;width:15px;height:15px;animation-duration:18s;animation-delay:5s"></span>
 </div>
-<script>
-(function(){
-  var b=document.getElementById("webMenuBtn"), p=document.getElementById("webMenuPanel");
-  if(!b||!p) return;
-  b.addEventListener("click", function(){
-    var open = p.hidden; p.hidden = !open; b.setAttribute("aria-expanded", String(open));
-  });
-  document.addEventListener("click", function(e){
-    if(!p.hidden && !p.contains(e.target) && e.target!==b){ p.hidden=true; b.setAttribute("aria-expanded","false"); }
-  });
-})();
-</script>
-<div id="webBgLayer" aria-hidden="true"></div>
 
-<script>
-(function(){
-  var layer=document.getElementById("webBgLayer");
-  function apply(v, customUrl){
-    document.body.setAttribute("data-webbg", v||"current");
-    if(layer){ if(v==="custom" && customUrl){ layer.style.backgroundImage="url("+customUrl+")"; } else { layer.style.backgroundImage=""; } }
-    document.querySelectorAll(".web-bg-btn").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-bg")===v)); });
-  }
-  try{
-    var saved=localStorage.getItem("cc_webbg")||"current";
-    var custom=localStorage.getItem("cc_webbg_custom")||"";
-    apply(saved, custom);
-  }catch(e){ apply("current",""); }
-  document.addEventListener("click", function(e){
-    var b=e.target.closest(".web-bg-btn");
-    if(b){ var v=b.getAttribute("data-bg"); try{ localStorage.setItem("cc_webbg", v); }catch(err){} apply(v, localStorage.getItem("cc_webbg_custom")||""); return; }
-    if(e.target && e.target.id==="webBgCustom"){
-      var f=e.target.files && e.target.files[0]; if(!f) return;
-      var rd=new FileReader();
-      rd.onload=function(){ try{ localStorage.setItem("cc_webbg_custom", rd.result); localStorage.setItem("cc_webbg","custom"); }catch(err){ alert("That image is too large to save on this device — try a smaller one."); return; } apply("custom", rd.result); };
-      rd.readAsDataURL(f);
-    }
-  });
-})();
-</script>
-<script>
-/* SCROLL BACKGROUND — Oct 29 (website port, decoration only)
-   A fixed canvas that paints a neon wireframe world (perspective grid floor
-   + floating wireframe polygons) behind the app. It creates ONLY its own
-   canvas: it reads window.scrollY, touches no app state, no storage, and no
-   existing DOM node beyond inserting that canvas. Palette = the locked Neon
-   Line hexes only. Remove this one block (or call window.__ccScrollBg.destroy())
-   and the demo is exactly what it was without it. */
-(function () {
-  'use strict';
-  try {
-    if (window.__ccScrollBg && window.__ccScrollBg.destroy) { window.__ccScrollBg.destroy(); }
-  } catch (e) {}
-  try { init(); } catch (e) { /* decoration must never break the app */ }
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="/">
+      <img src="data:image/jpeg;base64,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" alt="" width="44" height="44" />
+      <span><b>Real or Replica</b><small>by Card Cauldron TCG</small></span>
+    </a>
+  </header>
 
-  function init() {
-    /* ---------- tuning constants ---------- */
-    var SHAPE_COUNT = 12;      // floating wireframe polygons
-    var GRID_ROWS = 14;        // horizontal floor lines
-    var GRID_COLS = 18;        // vertical fan lines (drawn -9..+9)
-    var DPR_CAP = 2;           // devicePixelRatio cap for phone GPUs
-    var PARALLAX = 0.35;       // shape travel per scrolled px, scaled by depth
-    var GRID_SCROLL = 0.0016;  // floor-line travel per scrolled px
-    var SMOOTH = 7.5;          // lerp rate toward the real scroll position (per sec)
-    var IDLE_DRIFT = 0.010;    // grid travel per second when not scrolling
-    var IDLE_RISE = 4;         // shape rise per second at depth 1
-    var BASE_ALPHA = 0.97;     // plum wash opacity (logo backdrop ghosts through)
-    var HORIZON = 0.60;        // horizon height, fraction of viewport height
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Is that card real or fake? Scan it and see the evidence.</h1>
+        <p class="lede">Real or Replica is a fake card checker app for trading card collectors. Photograph the front and back of your card, and it examines the printing tells counterfeits get wrong — then answers in plain words, with everything it checked shown to you.</p>
+        <p class="tagline">Fighting fakes, backing collectors, giving back to kids.</p>
+        <div class="cta-row">
+          <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.cardcauldrontcg.realorreplica" aria-label="Get Real or Replica on Google Play">
+            <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path fill="#2a1a05" d="M1.5 1.2v25.6c0 .8.9 1.3 1.6.9l13.7-12.8c.4-.4.4-1 0-1.4L3.1.3C2.4-.1 1.5.4 1.5 1.2Z"/><path fill="#2a1a05" opacity=".55" d="m18.6 12.3-2.4-2.2L4.6 1.4l14 10.9Zm0 3.4-14 10.9 11.6-8.7 2.4-2.2Z"/></svg>
+            <span><small>GET IT ON</small><b>Google Play</b></span>
+          </a>
+          <p class="cta-note">Free to start. A check takes about a minute, right from your phone.</p>
+        </div>
+      </div>
+      <div class="verdict-card" aria-label="The three verdicts">
+        <h2>Three honest answers</h2>
+        <div class="verdicts">
+          <div class="verdict genuine"><b>Likely Genuine</b><p>Every tell we can check from photos came back clean.</p></div>
+          <div class="verdict fake"><b>Likely Counterfeit</b><p>A tell failed — and we show you which one, so you can look closer yourself.</p></div>
+          <div class="verdict inc"><b>Inconclusive</b><p>The photos couldn't settle it. We say so, and tell you which photo would.</p></div>
+        </div>
+        <p class="foot">Never a guaranteed authentication. No app can promise certainty from photos alone — anyone who does is overselling.</p>
+      </div>
+    </div>
 
-    /* ---------- locked palette (Neon Line theme) ---------- */
-    var PALETTE = ['#b388ff', '#ff7ac8', '#ffb347', '#ffd76a', '#57ffb0'];
-    var GRID_A = '#57ffb0';    // cauldron green — floor lines
-    var GRID_B = '#b388ff';    // Potion purple — fan lines
-    var HORIZON_C = '#ffb347'; // Ember — horizon line
-    var BASE_TOP = '#140e20';  // plum-dark base (matches the neon skin)
-    var BASE_MID = '#0d0a14';
-    var BASE_BOT = '#08060e';
+    <section aria-labelledby="how">
+      <h2 id="how">How a check works</h2>
+      <p class="sub">Counterfeits usually carry big identifiers that prove them fake — wrong fonts, a flat holo pattern, colors that run dark, a back that's the wrong shade. The check hunts for exactly those.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Scan front and back</h3><p>Two photos, guided by the app. Straight on, good light, whole card in frame — that's all it asks.</p></div>
+        <div class="step"><div class="n">2</div><h3>We examine the tells</h3><p>Fonts, print pattern, holo pattern, colors, card back, set symbol and number — matched against the real printing.</p></div>
+        <div class="step"><div class="n">3</div><h3>You get the verdict</h3><p>Plain words, plus what we saw. Check before you buy, sell, trade, or pay grading fees.</p></div>
+      </div>
+    </section>
 
-    var reduceMotion = false;
-    try { reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    <section aria-labelledby="collectors">
+      <div class="split">
+        <div>
+          <h2 id="collectors">Built for collectors, not just checks</h2>
+          <ul class="feature-list">
+            <li><b>Binders with market prices.</b> Every card you scan in shows its market value, labeled with source and date — your collection priced, not just pictured.</li>
+            <li><b>Automatic identification.</b> Set, number, and name read off the card itself. You never type card details by hand.</li>
+            <li><b>Grade estimates.</b> See how a card might grade, labeled as an estimate, before you pay grading fees.</li>
+            <li><b>Games and coins.</b> Quick card games on the home screen while you sort your stack.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Your photos, your choice</h3>
+          <p>Your scans are used for the check you run. They join a shared reference pool <span class="gold">only if you agree first</span>, and only if verified genuine or verified fake — that pool is what teaches the checker to catch the next fake.</p>
+          <p>Say no, and every feature still works the same. Your cards save to your own binders either way, and you can change your mind anytime in Settings.</p>
+        </div>
+      </div>
+    </section>
 
-    var canvas = document.createElement('canvas');
-    var ctx = canvas.getContext && canvas.getContext('2d');
-    if (!ctx) { return; }
-    canvas.id = 'ccScrollBg';
-    canvas.setAttribute('aria-hidden', 'true');
-    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;';
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions collectors ask</h2>
+      <div class="faq">
+        <details>
+          <summary>How can I tell if a Pokémon card is fake?</summary>
+          <p>Look at the printing. Counterfeits get fonts wrong, print holo patterns flat or in the wrong design, run colors too dark or too pale, and shade the card back incorrectly. Set symbols and card numbers that don't match the real printing are another giveaway. Real or Replica checks those tells from front and back photos and shows you what it found.</p>
+        </details>
+        <details>
+          <summary>Is there an app that checks if a card is real or fake?</summary>
+          <p>Yes — that's exactly what Real or Replica does. Scan the front and back, and it answers Likely Genuine, Likely Counterfeit, or Inconclusive, with the evidence behind the answer.</p>
+        </details>
+        <details>
+          <summary>Can an app guarantee a card is authentic?</summary>
+          <p>No, and we won't pretend otherwise. Photo checks are honest opinions, not guarantees. For high-value cards, a professional grading company examining the card in hand is still the final word.</p>
+        </details>
+        <details>
+          <summary>What does Inconclusive mean?</summary>
+          <p>The photos couldn't settle it — blur, glare, or the card cut off. The app tells you which photo would settle it instead of guessing.</p>
+        </details>
+        <details>
+          <summary>What happens to my card photos?</summary>
+          <p>They're used for your check. They only enter the shared reference pool if you agree, and only after verification. Decline, and nothing is shared — the app works the same either way.</p>
+        </details>
+        <details>
+          <summary>Does it tell me what my card is worth?</summary>
+          <p>Yes. Cards in your binder carry market prices with source and date labels, so your collection total adds itself up.</p>
+        </details>
+      </div>
+    </section>
 
-    /* Layering (website port): the page's own ambient layers
-       (.glowfield, #embers) are position:fixed at z-index 0, and all
-       content sits in main/footer (z-index 1) or chrome (topbar 50,
-       dock 55, sound toggle 56, referral banner 60). The canvas goes
-       immediately AFTER .glowfield, so it paints BELOW #embers: the
-       owner's picked ambient effects (flames / bubbles / stars /
-       ember sparks / waves / mist) stay fully on top, untouched,
-       while the wireframe world glows through behind the page. It is
-       drawn translucent (BASE_ALPHA), and pointer-events:none means
-       it can never take a tap. */
-    var anchor = document.querySelector('.glowfield');
-    if (anchor && anchor.parentNode) {
-      anchor.parentNode.insertBefore(canvas, anchor.nextSibling);
-    } else if (document.body) {
-      document.body.insertBefore(canvas, document.body.firstChild);
-    } else {
-      return;
-    }
+    <div class="final">
+      <h2>Check the card in your hand before it costs you.</h2>
+      <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.cardcauldrontcg.realorreplica" aria-label="Get Real or Replica on Google Play">
+        <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path fill="#2a1a05" d="M1.5 1.2v25.6c0 .8.9 1.3 1.6.9l13.7-12.8c.4-.4.4-1 0-1.4L3.1.3C2.4-.1 1.5.4 1.5 1.2Z"/><path fill="#2a1a05" opacity=".55" d="m18.6 12.3-2.4-2.2L4.6 1.4l14 10.9Zm0 3.4-14 10.9 11.6-8.7 2.4-2.2Z"/></svg>
+        <span><small>GET IT ON</small><b>Google Play</b></span>
+      </a>
+    </div>
+  </main>
 
-    var W = 0, H = 0, baseGrad = null;
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
-      W = window.innerWidth || 0;
-      H = window.innerHeight || 0;
-      canvas.width = Math.max(1, Math.round(W * dpr));
-      canvas.height = Math.max(1, Math.round(H * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      baseGrad = ctx.createLinearGradient(0, 0, 0, H);
-      baseGrad.addColorStop(0, BASE_TOP);
-      baseGrad.addColorStop(0.55, BASE_MID);
-      baseGrad.addColorStop(1, BASE_BOT);
-      if (reduceMotion) { drawFrame(); }
-    }
-
-    /* Deterministic pseudo-random: the same world on every load. */
-    var seed = 20261029;
-    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-
-    var shapes = [];
-    for (var i = 0; i < SHAPE_COUNT; i++) {
-      shapes.push({
-        x: rnd(), y: rnd(),
-        z: 0.25 + rnd() * 0.75,              // depth: 0.25 far .. 1 near
-        size: 16 + rnd() * 58,
-        sides: [3, 4, 6][Math.floor(rnd() * 3)],
-        rot: rnd() * Math.PI * 2,
-        spin: (rnd() - 0.5) * 0.35,
-        sway: rnd() * Math.PI * 2,
-        color: PALETTE[Math.floor(rnd() * PALETTE.length)]
-      });
-    }
-
-    var target = window.scrollY || 0;
-    var current = target, prev = target, vel = 0;
-    var t = 0, last = 0, raf = 0, running = false, destroyed = false;
-
-    function wrap(v, m) { return ((v % m) + m) % m; }
-
-    /* Glow without shadowBlur (too slow on phones): a wide low-alpha pass
-       under a thin bright pass, composited additively by the caller. */
-    function strokeLine(x1, y1, x2, y2, color, alpha, width) {
-      ctx.globalAlpha = alpha * 0.22;
-      ctx.lineWidth = width * 4;
-      ctx.strokeStyle = color;
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      ctx.globalAlpha = alpha;
-      ctx.lineWidth = width;
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    }
-
-    function drawGrid(boost) {
-      var horizon = H * HORIZON, cx = W / 2, i, p, y;
-      var travel = current * GRID_SCROLL + t * IDLE_DRIFT;
-      for (i = 0; i < GRID_ROWS; i++) {
-        p = wrap(i / GRID_ROWS + travel, 1);
-        y = horizon + (H - horizon) * p * p;
-        strokeLine(0, y, W, y, GRID_A, (0.04 + p * 0.15) * boost, 0.6 + p * 1.1);
-      }
-      for (i = -GRID_COLS / 2; i <= GRID_COLS / 2; i++) {
-        strokeLine(cx, horizon, cx + i * (W * 0.16), H, GRID_B, 0.13 * boost, 1);
-      }
-      strokeLine(0, horizon, W, horizon, HORIZON_C, 0.24 * boost, 1.4);
-    }
-
-    function drawShape(s, boost) {
-      var span = H * 1.5;
-      var y = wrap(s.y * span - current * PARALLAX * s.z - t * IDLE_RISE * s.z, span) - H * 0.25;
-      var x = s.x * W + Math.sin(t * 0.3 + s.sway) * 14 * s.z;
-      var r = s.size * (0.35 + s.z * 0.65);
-      var stretch = 1 + Math.min(Math.abs(vel) * 0.00012, 0.5) * s.z;
-      var a = (0.06 + s.z * 0.16) * boost;
-      var rot = s.rot + t * s.spin;
-      var pts = [], i, ang;
-      for (i = 0; i < s.sides; i++) {
-        ang = rot + (i / s.sides) * Math.PI * 2;
-        pts.push([Math.cos(ang) * r, Math.sin(ang) * r]);
-      }
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(1, stretch);
-      ctx.beginPath();
-      for (i = 0; i < pts.length; i++) {
-        if (i) { ctx.lineTo(pts[i][0], pts[i][1]); } else { ctx.moveTo(pts[i][0], pts[i][1]); }
-      }
-      ctx.closePath();
-      ctx.globalAlpha = a * 0.07;                    // glass fill
-      ctx.fillStyle = s.color;
-      ctx.fill();
-      ctx.strokeStyle = s.color;
-      ctx.globalAlpha = a * 0.25; ctx.lineWidth = 4.5 * s.z; ctx.stroke();  // glow pass
-      ctx.globalAlpha = a;        ctx.lineWidth = 1.1;       ctx.stroke();  // core pass
-      ctx.restore();
-    }
-
-    function drawFrame() {
-      if (!baseGrad || !W || !H) { return; }
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 1;
-      ctx.clearRect(0, 0, W, H);
-      ctx.globalAlpha = BASE_ALPHA;
-      ctx.fillStyle = baseGrad;
-      ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.lineCap = 'round';
-      var boost = 1 + Math.min(Math.abs(vel) * 0.0004, 0.7);
-      drawGrid(boost);
-      for (var i = 0; i < shapes.length; i++) { drawShape(shapes[i], boost); }
-      ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = 'source-over';
-    }
-
-    function frame(now) {
-      if (destroyed) { return; }
-      if (!last) { last = now; }
-      var dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      t += dt;
-      target = window.scrollY || 0;
-      current += (target - current) * (1 - Math.exp(-SMOOTH * dt));  // glide, never snap
-      vel = dt > 0 ? (current - prev) / dt : 0;
-      prev = current;
-      drawFrame();
-      if (running) { raf = requestAnimationFrame(frame); }
-    }
-    function start() {
-      if (running || destroyed || reduceMotion) { return; }
-      running = true; last = 0;
-      raf = requestAnimationFrame(frame);
-    }
-    function stop() {
-      running = false;
-      if (raf) { cancelAnimationFrame(raf); }
-      raf = 0;
-    }
-    function onVis() { if (document.hidden) { stop(); } else { start(); } }
-    function onResize() { resize(); }
-
-    window.addEventListener('resize', onResize);
-    document.addEventListener('visibilitychange', onVis);
-
-    window.__ccScrollBg = {
-      canvas: canvas,
-      destroy: function () {
-        if (destroyed) { return; }
-        destroyed = true;
-        stop();
-        window.removeEventListener('resize', onResize);
-        document.removeEventListener('visibilitychange', onVis);
-        if (canvas.parentNode) { canvas.parentNode.removeChild(canvas); }
-        if (window.__ccScrollBg && window.__ccScrollBg.canvas === canvas) {
-          try { delete window.__ccScrollBg; } catch (e) { window.__ccScrollBg = undefined; }
-        }
-      }
-    };
-
-    resize();
-    if (reduceMotion) { drawFrame(); }        // one static frame, no loop
-    else if (!document.hidden) { start(); }   // pause while the tab is hidden
-  }
-})();
-</script>
+  <footer>
+    <nav aria-label="Footer">
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/is-my-card-fake">Is My Card Fake? Start Here</a>
+      <a href="/">Card Cauldron TCG</a>
+    </nav>
+    <p>Real or Replica is an independent app by Card Cauldron TCG. It is not affiliated with or endorsed by The Pokémon Company, Nintendo, Creatures Inc., GAME FREAK inc., or any other card publisher. Pokémon and all respective names are trademarks of their owners. Card names are used only to describe what the app checks. Verdicts are photo-based opinions, never guaranteed authentications.</p>
+  </footer>
+</div>
 </body>
 </html>
-
